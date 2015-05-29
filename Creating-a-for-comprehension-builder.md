@@ -4,7 +4,7 @@ The class structure for, for comprehensions is as follows
 
 ![pattern matching structure - for comprehensions structure](https://cloud.githubusercontent.com/assets/9964792/7893941/3d2b0b62-065b-11e5-9933-59b8b77a225f.png)
 
-ForComprehensions provides four core methods for leveraging for for comprehensions with a Scala like syntax (foreach1-4). foreachX provides an extension point that allows custom for comprehension builders to be plugged in. The cyclops Do builder is one such builder that leverages this functionality.
+com.aol.cyclops.comprehensions.ForComprehensions provides four core methods for leveraging for for comprehensions with a Scala like syntax (foreach1-4). foreachX provides an extension point that allows custom for comprehension builders to be plugged in. The cyclops Do builder is one such builder that leverages this functionality.
 
 If you are building a library and would like to add advanced custom for comprehensions, this is probably the method to build on.
 
