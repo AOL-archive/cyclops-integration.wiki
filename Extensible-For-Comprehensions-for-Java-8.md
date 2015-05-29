@@ -2,10 +2,12 @@
 
 Two supported formats
 
-1. scala like syntax
-2. do nototation
+1. 'do notation' builder
+2. scala like syntax
 
-See [How to extend for Comprehension support to other types](https://github.com/aol/cyclops/wiki/Custom-extensions-for-For-Comprehensions-and-Monad-Operations)
+The Do builder operates at a higher level of abstraction, buidling on top of the 'for' syntax. It is arguably easier to use. Due to Java lack of higher kinded types (roughly the ability to specify generic types on top of generic types i.e. <T<U>>), rather than limit Do builder to types we could think of up front - the Do builder use looser type rules than is possible via the For syntax. Custom highly typed builders can be created on top of either approach.
+
+To extend the available functionality see [How to extend for Comprehension support to other types](https://github.com/aol/cyclops/wiki/Custom-extensions-for-For-Comprehensions-and-Monad-Operations)
 
 
 # Do Notation
