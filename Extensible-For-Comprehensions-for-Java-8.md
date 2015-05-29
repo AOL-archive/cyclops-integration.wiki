@@ -9,7 +9,7 @@ The Do builder operates at a higher level of abstraction, buidling on top of the
 
 To extend the available functionality see [How to extend for Comprehension support to other types](https://github.com/aol/cyclops/wiki/Custom-extensions-for-For-Comprehensions-and-Monad-Operations)
 
-
+For more details on Cyclops For Comprehensions see [For Comprehensions explained](https://github.com/aol/cyclops/wiki/For-Comprehensions-Explained)
 # Do Notation
 
 	List<Integer> list= Arrays.asList(1,2,3);
