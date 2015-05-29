@@ -206,6 +206,7 @@ The c.$1() and c.$2() calls capture the result of the operations at c.$1(_) and 
 
 ### Auto-Seq upscaling
 
+If jool is on the classpath, Streams returned by Cyclops for-comprehensions (and other Monadic operations) are automatically upscaled to jool Seqs.
 
 ### For more info
 
