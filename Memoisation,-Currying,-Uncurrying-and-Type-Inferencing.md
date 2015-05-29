@@ -10,7 +10,28 @@ com.aol.cyclops.functions.Curry provides methods to curry Functions of up to 8 p
 
 com.aol.cyclops.functions.CurryConsumer provides methods to curry Consumers of up to 8 parameters.
 
+### Example Currying a BiFunction
+
+		assertThat(Curry.curry2((Integer i, Integer j) -> "" + (i+j) + "hello").apply(1).apply(2),equalTo("3hello"));
+
+### Example Currying a Method Reference
+
+      assertThat(Curry.curry2(this::mult).apply(3).apply(2),equalTo(6));
+
 ## Uncurrying
 
 com.aol.cyclops.functions.Uncurry has methods to uncurry nested curried Functions of up to 8 levels deep.
 com.aol.cyclops.functions.UncurryConsumer does the same thing for curried Consumers up to 5 levels deep.
+
+### Example Uncurrying a function to a function that takes 4 parameters
+
+     assertThat(Uncurry.uncurry4((Integer a)->(Integer b)->(Integer c)->(Integer d)->a+b+c+d)
+				.apply(1,2,3,4),equalTo(10));
+
+## Type inferencing
+
+The class com.aol.cyclops.lambda.utils.Lambda provides static helper methods for defining curried Lambda expressions of up to 8 nested Functions.
+
+Example in conjunction with Lombok val 
+
+     val fn  = λ3((Integer a)-> (Integer b)->(Integer c) -> a+b+c)
