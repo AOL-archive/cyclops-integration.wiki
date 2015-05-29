@@ -5,6 +5,7 @@ Two supported formats
 1. scala like syntax
 2. do nototation
 
+See [How to extend for Comprehension support to other types](https://github.com/aol/cyclops/wiki/Custom-extensions-for-For-Comprehensions-and-Monad-Operations)
 
 
 # Do Notation
