@@ -1,3 +1,7 @@
+# Cyclops module
+
+cyclops-trampoline
+
 # Trampoline
 
 Simple standalone trampoline implementation for stackless recursion and simulating co-routines / continuations.
