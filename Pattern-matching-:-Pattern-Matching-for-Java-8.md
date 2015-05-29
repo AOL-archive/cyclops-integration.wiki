@@ -1,3 +1,7 @@
+# Cyclops Module
+
+cyclops-pattern-matching
+
 # Cyclops pattern matching
 
 Cyclops Pattern Matching is structured into two packages
