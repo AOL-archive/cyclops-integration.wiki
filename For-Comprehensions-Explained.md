@@ -87,7 +87,11 @@ Can be written as
 	  ForComprehensions.foreach1(c -> c.mapAs$1(list))
 	                                   .yield( (Vars1<String> v) -> c.$1().toUpperCase())
 	                    .collect(Collectors.toList());
-     
+
+### A visualisation of nested looping
+
+![for comprehensions](https://cloud.githubusercontent.com/assets/9964792/7887680/c6ac127c-062a-11e5-9ad7-ad4553761e8d.png)
+
 ## Mixing types
  
  Running a for comprehension over a list (stream) and an Optional
@@ -116,10 +120,26 @@ Or the other way around
 		
 		assertThat(results.get(),hasItem("coolhello"));
 		assertThat(results.get(),hasItem("coolworld"));
+
 		
-Outputs : [[coolhello],[coolworld]]
+     Outputs : [[coolhello],[coolworld]]
+
+## Visualisation of CompletableFuture / Stream mixed combinations
+
+![do - completablefuture and stream](https://cloud.githubusercontent.com/assets/9964792/7887748/42efba28-062b-11e5-911a-5067e9095928.png)
+![do - stream and completablefuture](https://cloud.githubusercontent.com/assets/9964792/7887756/53519b2a-062b-11e5-9249-217d6c904a5e.png)
 
 ## Filtering
+
+Guards (filter commands) can be placed at any stage of a for comprehension. E.g.
+
+                 Stream<Double> s = Do.with(Arrays.asList(10.00,5.00,100.30))
+						.and((Double d)->Arrays.asList(2.0))
+						.filter((Double d)-> (Double e) -> e*d>10.00)
+						.yield((Double base)->(Double bonus)-> base*(1.0+bonus));
+		
+		double total = s.collect(Collectors.summingDouble(t->t));
+		assertThat(total,equalTo(330.9));
 
 ## Convert any Object to a Monad
 
