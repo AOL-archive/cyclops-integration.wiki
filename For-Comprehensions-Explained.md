@@ -88,7 +88,7 @@ Can be written as
 	                                   .yield( (Vars1<String> v) -> c.$1().toUpperCase())
 	                    .collect(Collectors.toList());
      
- ## Mixing types
+## Mixing types
  
  Running a for comprehension over a list (stream) and an Optional
  
