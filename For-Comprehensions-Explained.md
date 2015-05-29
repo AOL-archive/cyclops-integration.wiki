@@ -124,9 +124,15 @@ Or the other way around
 		
      Outputs : [[coolhello],[coolworld]]
 
+**The first type used controls the interaction!**
+
 ## Visualisation of CompletableFuture / Stream mixed combinations
 
+**CompletableFuture defined first**
 ![do - completablefuture and stream](https://cloud.githubusercontent.com/assets/9964792/7887748/42efba28-062b-11e5-911a-5067e9095928.png)
+
+
+**Stream defined first**
 ![do - stream and completablefuture](https://cloud.githubusercontent.com/assets/9964792/7887756/53519b2a-062b-11e5-9249-217d6c904a5e.png)
 
 ## Filtering
