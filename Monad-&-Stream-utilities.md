@@ -1,6 +1,23 @@
-# Features
+# Cyclops Base : Monad and Stream utilities
 
-Extensible components for Java 8
+## Monad interface
+
+### Rationale 
+
+Stream, Optional and CompletableFuture behave as Monads in Java 8, but the JDK doesn't provide a Monad interface - which impacts the resuability of code which performs Monad operations (e.g. flatMap / map). In Java 8 we write specific code for Optional or Stream types. Which is a pity, as Optional and Stream are similar concepts (Optional represents either None or Some (0 or 1 value) where as a Stream can have No elements, One elements or Many. There are clearly cases where we could write generic code that could recieve either a Stream or an Optional, but we can't (yet). With a small number of Monadic types in Java, we can always do conversions each time, but that potential places limits on the ability of the community to grow the number of types and maximise flexibility while the do so.
+
+### The problem
+
+Implementing an actual universally usable interface in Java for functional types such as Functor, Monoid, Semigroup, Monad etc. is pretty damn hard, if not impossible (because you can't put generics on generics / lack of higher kinded types) implementing interfaces that take a type, that it's self takes a type is tough (see HighJ or v1.2.2 of JAVASLANG for a very good attempt at this).
+
+### Cyclops Monad
+
+The Cyclops Monad interface isn't intended to be used as a standard interface. In fact, it's purpose is to 'coerce' types that behave as Monads to that interface. In other words, it can be used to wrap a Stream, Optional or CompletableFuture - and allow generic code that can thus operate over any of those types. It will attempt to coerce other types via a combination of InvokeDynamic byte code (and making some assumptions about method names), and dynamic proxies to convert between JDK functional interfaces if necessary. Cyclops has been written in such a way that it is possible to auto-discover new Comprehenders (the mechanism Cyclops uses to 'understand' the behaviour of a given Monadic class).
+
+ Which unfortunately means we can't abstract behaviour across Streams, Optionals, CompletableFutures and other Monad types. Cyclops introduces a Monad interface and a mechanism to natively (or via InvokeDynamic) coerce an Object to that interface. This means we can write generic functions / methods that accept a Monad - and compose map / flatMap / filter / reduce operations against the interface. The implementation could be a Stream, Optional, CompletableFuture, Try, Switch, Case, Either (etc).
+
+
+# Features in Cyclops Base 
 
 *  Generic Monad operations
 *  Specific and InvokeDynamic based Monadic comprehension (for use in cyclops-for-comprehension and elsewhere)
