@@ -8,7 +8,7 @@ Stream, Optional and CompletableFuture behave as Monads in Java 8, but the JDK d
 
 ### The problem
 
-Implementing an actual universally usable interface in Java for functional types such as Functor, Monoid, Semigroup, Monad etc. is pretty damn hard, if not impossible (because you can't put generics on generics / lack of higher kinded types) implementing interfaces that take a type, that it's self takes a type is tough (see HighJ or v1.2.2 of JAVASLANG for very good attempts at this).
+Implementing an actual universally usable interface in Java for functional types such as Functor, Monoid, Semigroup, Monad etc. is pretty damn hard, if not impossible (because you can't put generics on generics / lack of higher kinded types). Implementing interfaces that take a type, which in turn takes another type (and so on) is tough (see HighJ or v1.2.2 of JAVASLANG for very good attempts at this).
 
 ### Cyclops Monad
 
