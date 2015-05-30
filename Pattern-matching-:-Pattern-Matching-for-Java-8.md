@@ -4,29 +4,41 @@ cyclops-pattern-matching
 
 # Cyclops pattern matching
 
-Cyclops Pattern Matching is structured into two packages
+## Entry points
+
+* Matchable : provides succinct pattern matching for some of the most common case types.
+* Matching : provides a more powerful & flexible interface at the expense of increased verboseness
+* PatternMatcher : provides a more flexible interface at the expense of looser typing
+* Cases / Case : low level functional classes for building pattern matching cases
+
+**Matchable** is an interface that provides 3 match methods for common use cases. Any (well most) Objects can be coerced to Matchable (via As.asMatchable) even if they don't implement it. It is the recommended entry point for most use cases.
+
+**Matching** is a class with a number of static methods, it offers a more powerful set of Matching options - at a cost of greater verbosity / complexity.
+
+**PatternMatcher** is a builder object for Case and Cases Objects. It allows much looser typing to be employed than Matchable or Matching.
+
+**Cases / Case** or the primitives of Cyclops Pattern Matching and offer functional composition via map / flatMap / filter etc over the Predicate / Function combos that form the core pattern matching logic.
+
+## Cyclops Pattern Matching is structured into two packages
 
 1. A core which holds the cases to be executed
 2. A set of builders which aims to make building pattern matching expressions simpler
 
 Builders can build ontop of builders. The matchable interface provides the highest level of abstraction and is the recommended starting point.
 
-Conversly Case and Cases provide the lowest level inputs into the pattern matcher.
+Conversely Case and Cases provide the lowest level inputs into the pattern matcher.
 
 
-* Matchable : provides succint pattern matching for some of the most common case types.
-* Matching : provides a more powerful & flexible interface at the expense of increased verboseness
-* PatternMatcher : provides a more flexible interface at the expense of looser typing
-* Cases / Case : low level functional classes for building pattern matching cases
+
 
 ## The Matchable interface / trait
 
 
 Objects that implement Matchable get a number of Pattern Matching helper methods by default.
 
-match : matches by value
-_match : matches by type and value
-matchType : matches by type only
+* match : matches by value
+* _match : matches by type and value
+* matchType : matches by type only
 
 ### Clean match statements
 
@@ -39,27 +51,27 @@ The cleanest way to use the Matchable instance is to encapsulate your matching l
 		        .with(__,__,__).then(e->e.salary());
 	}
 	
-* match example
+*match* example
 
 
-	new MyCase(4,2,3).match(this::message,"how are you?");
+       new MyCase(4,2,3).match(this::message,"how are you?");
 	
-	private <I,T> CheckValues<Object, T> message(CheckValues<I, T> c) {
-		return c.with(1,2,3).then(i->"hello")
-				.with(4,5,6).then(i->"goodbye");
-	}
+       private <I,T> CheckValues<Object, T> message(CheckValues<I, T> c) {
+           return c.with(1,2,3).then(i->"hello")
+                   .with(4,5,6).then(i->"goodbye");
+	  }
 	
 Returns the default message "how are you?"	as values 4,2,3 don't match 1,2,3 or 4,5,6
 
-* _match example
+*_match* example
 
-    new MyCase(4,5,6)._match(c ->c.isType( (MyCase ce)-> "hello").with(1,2,3),"goodbye")
+       new MyCase(4,5,6)._match(c ->c.isType( (MyCase ce)-> "hello").with(1,2,3),"goodbye")
    
 Returns "goodbye" as altough the type matches, 1,2,3 doesn't match 4,5,6
 
-* matchType example
+*matchType* example
 
-	new MyCase(4,5,6).matchType(c ->c.isType((MyCase ce) -> "hello")
+       new MyCase(4,5,6).matchType(c ->c.isType((MyCase ce) -> "hello")
 	
 Returns "hello" as MyCase is an instance of MyCase
 
@@ -71,8 +83,7 @@ contains a number of Wildcard Predicates
 
 Predicates.__   (double underscore) indicates a wild card
 
-
-    new MyCase(4,5,6)._match(c ->c.isType( (MyCase ce)-> "hello").with(___,5,6),"goodbye")
+       new MyCase(4,5,6)._match(c ->c.isType( (MyCase ce)-> "hello").with(___,5,6),"goodbye")
 
 The first value can be a Wildcard, the second and third should be 5 & 6.
 
@@ -556,6 +567,5 @@ Match against many from a Stream
 				.inCaseOfValue(100, i->"jackpot")
 				.matchManyFromStream(Stream.of(100,200,300,100," hello "))
 				.collect(Collectors.toList());
-
 
 
