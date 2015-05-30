@@ -21,7 +21,7 @@ Cyclops Memoise class makes it simple to cache the result of method calls.
 
 ## Cleaner type inference with Lombok (entirely optional)
 
-int called = 0; // instance variable
+      int called = 0; // instance variable
 	
 	val cached = memoiseQuadFunction(this::addAll);
 		
