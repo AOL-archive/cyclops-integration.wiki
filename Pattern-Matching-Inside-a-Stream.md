@@ -25,7 +25,8 @@ asStreamFunction() should be used in conjunction with flatMap in Streams and map
 ## Example
 
           Integer num = Stream.of(1)
-							.flatMap(Matching.when().isValue(1).thenApply(i->i+10).when().isValue(2).thenApply(i->i).asStreamFunction())
+							.flatMap(Matching.when().isValue(1).thenApply(i->i+10)
+                            .when().isValue(2).thenApply(i->i).asStreamFunction())
 							.findFirst()
 							.get();
 
