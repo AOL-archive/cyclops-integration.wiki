@@ -28,7 +28,7 @@ A Stream can be coerced to a Stremable, and stream() invoked multiple times over
 	assertThat(result1,equalTo(result2));
 	assertThat(result1,equalTo(result3));
 
-## Example : coercing a List to Streable
+## Example : coercing a List to Streamable
 
      List<Integer> result = As.<Integer>asStreamable(Arrays.asList(1,2,3)).stream().map(i->i+2).collect(Collectors.toList());
 		
