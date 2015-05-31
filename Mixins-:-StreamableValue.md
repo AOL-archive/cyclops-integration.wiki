@@ -18,8 +18,8 @@ Any Object can be coerced to a StreamableValue via the following methods
 With Lombok @Value
     
          Stream<Double> withBonus = As.<Double>asStreamableValue(new BaseData(10.00,5.00,100.30))
-					.doWithThisAnd(d->asList(2.0))
-				        .yield((Double base)->(Double bonus)-> base*(1.0+bonus));
+					     .doWithThisAnd(d->asList(2.0))
+				             .yield((Double base)->(Double bonus)-> base*(1.0+bonus));
 		
 		
 		
