@@ -17,9 +17,10 @@ Any Object can be coerced to a ValueObject via the following methods
      
 With Lombok @Value
 
-    int result = As.asValue(new Child(10,20))._match(c->  c.isType( (Child child) -> child.value).with(__,20)));
+    int result = As.asValue(new Child(10,20))._match(c->  
+                       c.isType( (Child child) -> child.value).with(__,20)));
 
 
-    //result is20
+    //result is 20 (child.value)
     @Value static class Child { int num,int value }
 
