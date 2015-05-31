@@ -1,8 +1,8 @@
 # Streamable
 
-com.aol.cyclops.lambda.api.Streamable represents an Object that can generate a Stream. 
+**com.aol.cyclops.lambda.api.Streamable** represents an Object that can generate a Stream. 
 
-Objects can be coerced to Streamable, if they don't implement it already, via
+Objects can be *coerced* to Streamable, if they don't implement it already, via
 
 * AsStreamable.asStreamable
 * As.asStreamable
