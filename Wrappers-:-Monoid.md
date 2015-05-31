@@ -13,4 +13,17 @@ Monoids can be coerced to the generic Monoid interface via
 
 **com.aol.cyclops.lambda.api.Monoid** provides 
 
+The monoid methods / functions 
+
+* zero
+* combiner()
+
+And 
+
+* reduce : reduce a Stream - the method signature of Stream.reduce is a monoid
+* mapReduce : maps to appropriate type before reduction
+
+## Rationale
+
+Provide a generic way to define and reuse Monoids in Java (principally for Stream Reduction).
 
