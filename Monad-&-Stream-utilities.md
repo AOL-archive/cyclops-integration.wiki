@@ -12,10 +12,10 @@ This allows you to do things, like **aggregate** across types
 
 Or **replicate** data in an Optional or a Stream
 
-       Simplex<Optional<Integer>> applied =monad(Optional.of(2)).replicateM(5).simplex();
-       assertThat(applied.unwrap(),equalTo(Optional.of(Arrays.asList(2,2,2,2,2))));
+        Simplex<List<Integer>> applied =monad(Optional.of(2)).replicateM(5).simplex();
+	assertThat(applied.unwrap(),equalTo(Optional.of(Arrays.asList(2,2,2,2,2))));
 
-       Simplex<Optional<Integer>> applied =monad(Stream.of(2,3,4)).replicateM(5).simplex();
+       Simplex<Integer> applied =monad(Stream.of(2,3,4)).replicateM(5).simplex();
        assertThat(applied.toList(),equalTo(Arrays.asList(2,3,4,2,3,4,2,3,4,2,3,4,2,3,4)));
 
 To run multiple different **filtering** or function **application** operations together
