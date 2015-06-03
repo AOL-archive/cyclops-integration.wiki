@@ -10,13 +10,31 @@ This allows you to do things, like **aggregate** across types
 		
 		assertThat(result,equalTo(Arrays.asList(1,2,3,4,5)));
 
-Or replicate data in an Optional or a Stream
+Or **replicate** data in an Optional or a Stream
 
        Simplex<Optional<Integer>> applied =monad(Optional.of(2)).replicateM(5).simplex();
        assertThat(applied.unwrap(),equalTo(Optional.of(Arrays.asList(2,2,2,2,2))));
 
        Simplex<Optional<Integer>> applied =monad(Stream.of(2,3,4)).replicateM(5).simplex();
        assertThat(applied.toList(),equalTo(Arrays.asList(2,3,4,2,3,4,2,3,4,2,3,4,2,3,4)));
+
+To run multiple different **filtering** or function **application** operations together
+    
+         Simplex<Stream<Integer>> applied =monad(Stream.of(1,2,3)).filterM(monad(Streamable.of( (Integer a)->a>5 ,(Integer a) -> a<3))).simplex();
+	
+	 assertThat(applied.map(s->s.collect(Collectors.toList())).toList(),equalTo(Arrays.asList(Arrays.asList(1), Arrays.asList(2),Arrays.asList())));
+
+         Simplex<Integer> applied =monad(Stream.of(1,2,3)).applyM(monad(Streamable.of( (Integer a)->a+1 ,(Integer a) -> a*2))).simplex();
+	
+	 assertThat(applied.toList(),equalTo(Arrays.asList(2, 2, 3, 4, 4, 6)));
+
+Including multiple **reduction** and **collection** operations
+
+        List result = monad(Stream.of(1,2,3)).collect(Stream.of(Collectors.toList(),Collectors.summingInt(Integer::intValue),Collectors.averagingInt(Integer::intValue)));
+		
+		assertThat(result.get(0),equalTo(Arrays.asList(1,2,3)));
+		assertThat(result.get(1),equalTo(6));
+		assertThat(result.get(2),equalTo(2.0));
 
 Apart from that, and a whole lot more similar operators, it allows you to write much more generic code, that can operate on any type of Monad.
 
