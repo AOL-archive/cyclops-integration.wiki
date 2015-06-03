@@ -36,6 +36,15 @@ Including multiple **reduction** and **collection** operations
 		assertThat(result.get(1),equalTo(6));
 		assertThat(result.get(2),equalTo(2.0));
 
+
+		Monoid<Integer> sum = Monoid.of(0,(a,b)->a+b);
+		Monoid<Integer> mult = Monoid.of(1,(a,b)->a*b);
+		val result = monad(Stream.of(1,2,3,4))
+						.reduce(Arrays.asList(sum,mult).stream() );
+				
+		 
+		assertThat(result,equalTo(Arrays.asList(10,24)));
+
 Apart from that, and a whole lot more similar operators, it allows you to write much more generic code, that can operate on any type of Monad.
 
 ## Monad interface
