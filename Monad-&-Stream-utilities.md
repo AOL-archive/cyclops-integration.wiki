@@ -20,11 +20,16 @@ Or **replicate** data in an Optional or a Stream
 
 To run multiple different **filtering** or function **application** operations together
     
-        Simplex<Stream<Integer>> applied =monad(Stream.of(1,2,3)).filterM(monad(Streamable.of( (Integer a)->a>5 ,(Integer a) -> a<3))).simplex();
+        Simplex<Stream<Integer>> applied =monad(Stream.of(1,2,3))
+                                                .filterM(monad(Streamable.of( (Integer a)->a>5 ,(Integer a) -> a<3)))
+                                                .simplex();
 	
-        assertThat(applied.map(s->s.collect(Collectors.toList())).toList(),equalTo(Arrays.asList(Arrays.asList(1), Arrays.asList(2),Arrays.asList())));
+        assertThat(applied.map(s->s.collect(Collectors.toList())).toList(),
+                                        equalTo(Arrays.asList(Arrays.asList(1), Arrays.asList(2),Arrays.asList())));
 
-        Simplex<Integer> applied =monad(Stream.of(1,2,3)).applyM(monad(Streamable.of( (Integer a)->a+1 ,(Integer a) -> a*2))).simplex();
+        Simplex<Integer> applied =monad(Stream.of(1,2,3))
+                                        .applyM(monad(Streamable.of( (Integer a)->a+1 ,(Integer a) -> a*2)))
+                                        .simplex();
 	
         assertThat(applied.toList(),equalTo(Arrays.asList(2, 2, 3, 4, 4, 6)));
 
