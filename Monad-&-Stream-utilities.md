@@ -30,7 +30,9 @@ To run multiple different **filtering** or function **application** operations t
 
 Including multiple **reduction** and **collection** operations
 
-        List result = monad(Stream.of(1,2,3)).collect(Stream.of(Collectors.toList(),Collectors.summingInt(Integer::intValue),Collectors.averagingInt(Integer::intValue)));
+        List result = monad(Stream.of(1,2,3)).collect(Stream.of(Collectors.toList(),
+                        Collectors.summingInt(Integer::intValue),
+                        Collectors.averagingInt(Integer::intValue)));
 		
         assertThat(result.get(0),equalTo(Arrays.asList(1,2,3)));
         assertThat(result.get(1),equalTo(6));
