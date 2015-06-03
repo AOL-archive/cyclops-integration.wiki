@@ -40,7 +40,7 @@ Including multiple **reduction** and **collection** operations
         Monoid<Integer> sum = Monoid.of(0,(a,b)->a+b);
         Monoid<Integer> mult = Monoid.of(1,(a,b)->a*b);
         val result = monad(Stream.of(1,2,3,4))
-                        reduce(Arrays.asList(sum,mult).stream() );
+                        reduce(Stream.of(sum,mult) );
 				
 		 
         assertThat(result,equalTo(Arrays.asList(10,24)));
