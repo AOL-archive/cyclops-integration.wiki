@@ -1,5 +1,25 @@
 # Cyclops Base : Monad and Stream utilities
 
+There are 3, very useful and powerful monads in JDK 8 : Stream, Optional and CompletableFuture. Cyclops provides a generic abstraction layer over them all (and any other Monads you find or create).
+
+This allows you to do things, like **aggregate** across types
+
+     List<Integer> result = monad(Optional.of(Arrays.asList(1,2,3,4)))
+								.<Integer>aggregate(monad(CompletableFuture.completedFuture(5)))
+								.toList();
+		
+		assertThat(result,equalTo(Arrays.asList(1,2,3,4,5)));
+
+Or replicate data in an Optional or a Stream
+
+       Simplex<Optional<Integer>> applied =monad(Optional.of(2)).replicateM(5).simplex();
+       assertThat(applied.unwrap(),equalTo(Optional.of(Arrays.asList(2,2,2,2,2))));
+
+       Simplex<Optional<Integer>> applied =monad(Stream.of(2,3,4)).replicateM(5).simplex();
+       assertThat(applied.toList(),equalTo(Arrays.asList(2,3,4,2,3,4,2,3,4,2,3,4,2,3,4)));
+
+Apart from that, and a whole lot more similar operators, it allows you to write much more generic code, that can operate on any type of Monad.
+
 ## Monad interface
 
 ### Rationale 
