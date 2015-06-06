@@ -5,7 +5,7 @@ Cyclops performs generic Monadic operations by virtue of the following interface
 * Comprehender
 * MonadicConverter
 
-Comprehender is used by Cyclops to 'understand' how apply operations on a Monad. 
+Comprehender is used by Cyclops to 'understand' how to apply operations on a Monad. 
 
 MonadicConverter is used by Cyclops to 'lift' types which are not Monads into a Monadic form.
 
@@ -26,15 +26,15 @@ Optionally implement
 
 ### Implementing Map
 
-Map in Comprehender accepts a JDK 8 Function. Your implementation should convert to whatever function type the Monad being wrapped uses and call the underlying map method.
+map in Comprehender accepts a JDK 8 Function. Your implementation should convert to whatever function type the Monad being wrapped uses and call the underlying map method.
 
 ### Implementing FlatMap
 
-Map in Comprehender accepts a JDK 8 Function. Your implementation should convert to whatever function type the Monad being wrapped uses and call the underlying map method.
+flatMap in Comprehender accepts a JDK 8 Function. Your implementation should convert to whatever function type the Monad being wrapped uses and call the underlying map method.
 
 ### Implementing Filter
  
-Filter in Comprehender accepts a JDK 8 Predicate. Your implementation should convert to whatever function type the Monad being wrapped uses and call the underlying filter method.
+filter in Comprehender accepts a JDK 8 Predicate. Your implementation should convert to whatever function/predicate type the Monad being wrapped uses and call the underlying filter method.
 
 ### Implementing of(value) and empty()
 
