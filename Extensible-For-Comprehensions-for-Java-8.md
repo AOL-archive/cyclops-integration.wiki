@@ -27,7 +27,7 @@ Yield, Filter and 'and' take curried functions
 (That is a chain of single input parameter functions)
 
 		Stream<Integer> stream = Do.with(asList(20,30))
-								   .and((Integer i)->asList(1,2,3))
+								   .and((Integer i)->asList(1*i,2+i,3-i))
 								   .yield((Integer i)-> (Integer j) -> i + j+2);
 
 Parameters are stack based, the parameter to the first function is an index into the first Collection or Monad, the parameter to the second function is an index into the second Collection or Monad and so on.
