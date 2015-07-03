@@ -33,9 +33,47 @@ Or to convert the successful result of a method call that may throw an exception
 
 # Monad operations
 
-We can also use Monads to perform operations on Monads
+We can also use Monads to perform operations on Monads, for example
 
-This offers a number of advantages
+## applyM
+
+We can define a function/s inside a Monad (such as a Stream or Optional) and apply them to another Monad (such as a different Optional or Stream)
+
+	 AnyM<Integer> applied =	anyM(Stream.of(1,2,3))
+			 							.applyM(anyM(Streamable.of( (Integer a)->a+1 ,(Integer a) -> a*2)));
+
+In this case we will both add 1 to every element in our Stream (1,2,3 ==> 2,3,4) & we will also multiply every element our Stream by 2 (1,2,3 ==> 2,4,6), resulting in a Stream of (2, 2, 3, 4, 4, 6)
+
+## Sequences
+
+We can take any Monad and convert it to a sequence. AnyM provides two method types 
+
+* asSequence
+* toSequence
+
+### asSequence
+
+asSequence takes the data in the current Monad and transports directly to the new Sequence. So, if we have 
+
+     anyM(Optional.of(Arrays.asList(1,2,3)).asSequence()
+
+we get a Sequence that consists of a single item, a list of size 3.
+
+### toSequence
+
+On the other hand toSequence performs a Stream flatMap operation that flattens nested collection / or Stream data. So  if we perform
+
+    anyM(Optional.of(Arrays.asList(1,2,3)).toSequence()
+
+we get a Sequence of three items [1,2,3]
+
+# SequenceM
+
+The SequenceM offers a rich array of Stream operators, more than are available in the JDK, and allows easy switching between AnyM and SequenceM types.
+
+# Advantages of Generic Monad interfaces 
+
+
 
 * Java code can be more generic (where before separate methods may exist for Stream, Optional, CompletableFuture and / or any custom or 3rd party Monads - a single interface can be defined).
 * The Monad interface offers a mechanism to 'lift' non-monads into Monadic form (for example to Stream data from files, urls, Strings or enums - to convert nulls into Optionals, and execute Supplier.get asynchronously)
