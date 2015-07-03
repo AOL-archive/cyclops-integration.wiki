@@ -4,38 +4,38 @@ There are 3, very useful and powerful monads in JDK 8 : Stream, Optional and Com
 
 This allows you to do things, like **aggregate** across types
 
-     List<Integer> result = monad(Optional.of(Arrays.asList(1,2,3,4)))
-								.<Integer>aggregate(monad(CompletableFuture.completedFuture(5)))
+     List<Integer> result = anyM(Optional.of(Arrays.asList(1,2,3,4)))
+								.<Integer>aggregate(anyM(CompletableFuture.completedFuture(5)))
 								.toList();
 		
 		assertThat(result,equalTo(Arrays.asList(1,2,3,4,5)));
 
 Or **replicate** data in an Optional or a Stream
 
-        Simplex<List<Integer>> applied =monad(Optional.of(2)).replicateM(5).simplex();
+        AnyM<List<Integer>> applied =anyM(Optional.of(2)).replicateM(5);
         assertThat(applied.unwrap(),equalTo(Optional.of(Arrays.asList(2,2,2,2,2))));
 
-        Simplex<Integer> applied =monad(Stream.of(2,3,4)).replicateM(5).simplex();
+        AnyM<Integer> applied =anyM(Stream.of(2,3,4)).replicateM(5);
         assertThat(applied.toList(),equalTo(Arrays.asList(2,3,4,2,3,4,2,3,4,2,3,4,2,3,4)));
 
 To run multiple different **filtering** or function **application** operations together
     
-        Simplex<Stream<Integer>> applied =monad(Stream.of(1,2,3))
-                                                .filterM(monad(Streamable.of( (Integer a)->a>5 ,(Integer a) -> a<3)))
-                                                .simplex();
+        AnyM<Stream<Integer>> applied =anyM(Stream.of(1,2,3))
+                                                .filterM(anyM(Streamable.of( (Integer a)->a>5 ,(Integer a) -> a<3)));
+                                      
 	
-        assertThat(applied.map(s->s.collect(Collectors.toList())).toList(),
+        assertThat(applied.map(s->s.collect(Collectors.toList())).asSequence().toList(),
                                         equalTo(Arrays.asList(Arrays.asList(1), Arrays.asList(2),Arrays.asList())));
 
-        Simplex<Integer> applied =monad(Stream.of(1,2,3))
-                                        .applyM(monad(Streamable.of( (Integer a)->a+1 ,(Integer a) -> a*2)))
-                                        .simplex();
+        AnyM<Integer> applied =anyM(Stream.of(1,2,3))
+                                        .applyM(anyM(Streamable.of( (Integer a)->a+1 ,(Integer a) -> a*2)));
+                                        
 	
         assertThat(applied.toList(),equalTo(Arrays.asList(2, 2, 3, 4, 4, 6)));
 
 Including multiple **reduction** and **collection** operations
 
-        List result = monad(Stream.of(1,2,3)).collect(Stream.of(Collectors.toList(),
+        List result = anyM(Stream.of(1,2,3)).asSequence().collect(Stream.of(Collectors.toList(),
                         Collectors.summingInt(Integer::intValue),
                         Collectors.averagingInt(Integer::intValue)));
 		
@@ -46,7 +46,7 @@ Including multiple **reduction** and **collection** operations
 
         Monoid<Integer> sum = Monoid.of(0,(a,b)->a+b);
         Monoid<Integer> mult = Monoid.of(1,(a,b)->a*b);
-        val result = monad(Stream.of(1,2,3,4))
+        val result = anyM(Stream.of(1,2,3,4)).asSequence().
                         reduce(Stream.of(sum,mult) );
 				
 		 
@@ -64,9 +64,9 @@ Stream, Optional and CompletableFuture behave as Monads in Java 8, but the JDK d
 
 Implementing an actual universally usable interface in Java for functional types such as Functor, Monoid, Semigroup, Monad etc. is pretty damn hard, if not impossible (because you can't put generics on generics / lack of higher kinded types). Implementing interfaces that take a type, which in turn takes another type (and so on) is tough (see HighJ or v1.2.2 of JAVASLANG for very good attempts at this).
 
-### Cyclops Monad
+### Cyclops Monad & AnyM
 
-The Cyclops Monad interface isn't intended to be used as a standard interface. In fact, it's purpose is to 'coerce' types that behave as Monads to that interface. In other words, it can be used to wrap a Stream, Optional or CompletableFuture - and allow generic code that can thus operate over any of those types. It will attempt to coerce other types via a combination of InvokeDynamic byte code (and making some assumptions about method names), and dynamic proxies to convert between JDK functional interfaces if necessary. Cyclops has been written in such a way that it is possible to auto-discover new Comprehenders (the mechanism Cyclops uses to 'understand' the behaviour of a given Monadic class).
+The Cyclops Monad interface isn't intended to be used as a standard interface. In fact, it's purpose is to 'coerce' types that behave as Monads to that interface and is used internally by Cyclops to implement the simpler AnyM class. In other words, it can be used to wrap a Stream, Optional or CompletableFuture - and allow generic code that can thus operate over any of those types. It will attempt to coerce other types via a combination of InvokeDynamic byte code (and making some assumptions about method names), and dynamic proxies to convert between JDK functional interfaces if necessary. Cyclops has been written in such a way that it is possible to auto-discover new Comprehenders (the mechanism Cyclops uses to 'understand' the behaviour of a given Monadic class).
 
  Which unfortunately means we can't abstract behaviour across Streams, Optionals, CompletableFutures and other Monad types. Cyclops introduces a Monad interface and a mechanism to natively (or via InvokeDynamic) coerce an Object to that interface. This means we can write generic functions / methods that accept a Monad - and compose map / flatMap / filter / reduce operations against the interface. The implementation could be a Stream, Optional, CompletableFuture, Try, Switch, Case, Either (etc).
 
