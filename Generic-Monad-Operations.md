@@ -10,9 +10,32 @@ AnyM instances can be created by the companion class AnyMonads.
 
      AnyM<String> handlesStrings = AnyMonads.anyM(CompletableFuture.supplyAsync(()->"hello"));  
 
-For external Monad types, you should define your own typed creational method (that can indirectly call AnyMonads.notTypeSafeAnyM( )).
+For external Monad types, you should define your own typed creational method (that can indirectly call AnyMonads.notTypeSafeAnyM( )). You should also define a Comprehender for your Monad (although it is possible if the method naming and behaviour follow the map / flatMap/ of pattern found in the JDK that the built in InvokeDynamicComprehender will work with it out of the box).
 
-Monad interface, and will help users attempt to coerce any Monad type to that interface (this can be done via As.asMonad, or AsGenericMonad.asMonad). This offers a number of advantages
+
+We can now write code that accepts any Monad type and process it in a generic way. E.g. To take a very simple example, the method below can accept any Monad type that processes Strings.
+
+      public AnyM<String> toUpperCase(AnyM<String> str){
+          return str.map(s->s.toUpperCase());
+      }
+
+We could for example pass it a Future that will perform the capitalisation of the String when a data is retrieved from a slow remote service
+
+      toUpperCase(anyM(CompletableFutue.supplyAsync(()-> loadData());
+
+The same code can be used to convert all elements in a Stream to upper case.
+
+      toUpperCase(anyM(Stream.of("hello","world"));
+
+Or to convert the successful result of a method call that may throw an exception to upper case
+
+      toUpperCase(anyM(Try.of(()->loadData()));
+
+# Monad operations
+
+We can also use Monads to perform operations on Monads
+
+This offers a number of advantages
 
 * Java code can be more generic (where before separate methods may exist for Stream, Optional, CompletableFuture and / or any custom or 3rd party Monads - a single interface can be defined).
 * The Monad interface offers a mechanism to 'lift' non-monads into Monadic form (for example to Stream data from files, urls, Strings or enums - to convert nulls into Optionals, and execute Supplier.get asynchronously)
