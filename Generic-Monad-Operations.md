@@ -82,26 +82,44 @@ The SequenceM offers a rich array of Stream operators, more than are available i
 
 See also [how to implement custom extensions for Cyclops Monad handling](https://github.com/aol/cyclops/wiki/Custom-extensions-for-For-Comprehensions-and-Monad-Operations)
 
-## Some example code
+## Extensible Generic Monad Operations with AnyM and SequenceM
 
+### Example
 
-### Mixing Stream with Optional to remove nulls
+flatMap (bind) across Stream and Optional types (null entries are removed)
 
-        List<Integer> list = MonadWrapper.<Stream<Integer>,List<Integer>>of(Stream.of(Arrays.asList(1,3),null))
-				.bind(Optional::ofNullable)
-				.map(i->i.size())
-				.peek(System.out::println)
-				.toList();
+      List<Integer> list = anyM(Stream.of(Arrays.asList(1,3),null))
+									.flatMapOptional(d-> Optional.ofNullable(d))
+									.map(i->i.size())
+									.peek(System.out::println)
+									.asSequence()
+									.toList();
+									
+		assertThat(Arrays.asList(2),equalTo(list));
 
-Results  in  [2]
-The null entry is removed by the bind (flatMap) across Optional.ofNullable
+### Example
 
+Lift a File to a Stream
 
-### Lifting a file to a Stream of text
+With a file "input.file" that contains two lines 
 
-     List<String> result = AsGenericMonad.<Stream<String>,String>asMonad(Stream.of("input.file"))
-								.map(getClass().getClassLoader()::getResource)
-								.peek(System.out::println)
-								.map(URL::getFile)
-								.<Stream<String>,String>liftAndbind(File::new)
+* hello
+* world
+
+We can stream the contents like so...
+
+		List<String> result = anyM("./input.file")
+								.liftAndBindFile(File::new)
+								.asSequence()
 								.toList();
+		
+		assertThat(result,equalTo(Arrays.asList("hello","world")));
+		
+For multiple files...
+
+		List<String> result = anyM("./input.file","./input2.file")
+								.liftAndBindFile(File::new)
+								.asSequence()
+								.toList();
+		
+		assertThat(result,equalTo(Arrays.asList("hello","world","hello2","world2")));
