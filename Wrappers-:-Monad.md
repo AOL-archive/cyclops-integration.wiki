@@ -1,5 +1,7 @@
 # The Monad Wrapper
 
+**As of v5.0.0 Monad has been made an internal interface. Use AnyM to wrap Monad types instead.**
+
 **com.aol.cyclops.lambda.monads.Monad** is a generic interface that can wrap around a Monad implementation (such as java.util.Stream)
 
 ## Wrapping (coercing) to Monad
