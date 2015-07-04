@@ -1,6 +1,6 @@
 # Cyclops Base : Monad and Stream utilities
 
-There are 3, very useful and powerful monads in JDK 8 : Stream, Optional and CompletableFuture. Cyclops provides a generic abstraction layer over them all (and any other Monads you find or create).
+There are 3, very useful and powerful monads in JDK 8 : Stream, Optional and CompletableFuture. Cyclops provides a generic abstraction layer over them all (and any other Monads you find or create - included in Cyclops are additional monad types from Cyclops itself, and Comprehenders for [Javaslang Monads](https://github.com/aol/cyclops/tree/master/cyclops-javaslang)).
 
 This allows you to do things, like **aggregate** across types
 
