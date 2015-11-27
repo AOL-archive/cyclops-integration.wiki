@@ -18,8 +18,8 @@
 * Future
 
 ```java
-     AnyM<String> upperCase =         Javaslang.anyMonad(Array.of("hello world"))
-		                               .map(String::toUpperCase)
+     AnyM<String> upperCase =  Javaslang.anyMonad(Array.of("hello world"))
+		                        .map(String::toUpperCase)
 ```
 ## Javaslang native for-comprehensions
 
