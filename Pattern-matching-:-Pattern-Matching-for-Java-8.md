@@ -43,48 +43,48 @@ Objects that implement Matchable get a number of Pattern Matching helper methods
 ### Clean match statements
 
 The cleanest way to use the Matchable instance is to encapsulate your matching logic inside a method with a name that indicates the intention of the matching. E.g.
-
+```java
 	double benefits = employee.match(this::calcEmployeeBenefits);
 	
 	private CheckValues<I,T> calcEmployeeBenefits(CheckValues<I,T> c){
 		return c.with(__,Bonus.PAYABLE,__).then(e->e.salary()*e.bonus())
 		        .with(__,__,__).then(e->e.salary());
 	}
-	
+```	
 *match* example
 
-
+```java
        new MyCase(4,2,3).match(this::message,"how are you?");
 	
        private <I,T> CheckValues<Object, T> message(CheckValues<I, T> c) {
            return c.with(1,2,3).then(i->"hello")
                    .with(4,5,6).then(i->"goodbye");
 	  }
-	
+```	
 Returns the default message "how are you?"	as values 4,2,3 don't match 1,2,3 or 4,5,6
 
 *_match* example
-
+```java
        new MyCase(4,5,6)._match(c ->c.isType( (MyCase ce)-> "hello").with(1,2,3),"goodbye")
-   
+```   
 Returns "goodbye" as altough the type matches, 1,2,3 doesn't match 4,5,6
 
 *matchType* example
-
+```java
        new MyCase(4,5,6).matchType(c ->c.isType((MyCase ce) -> "hello")
-	
+```	
 Returns "hello" as MyCase is an instance of MyCase
 
 ### Wildcards
-
+```java
 com.aol.cyclops.matcher.Predicates
-
+```
 contains a number of Wildcard Predicates
 
 Predicates.__   (double underscore) indicates a wild card
-
+```java
        new MyCase(4,5,6)._match(c ->c.isType( (MyCase ce)-> "hello").with(___,5,6),"goodbye")
-
+```
 The first value can be a Wildcard, the second and third should be 5 & 6.
 
 Predicates.ANY() can also be used as a Wildcard. ANY() is capitalised to differentiate from Hamcrest Matchers any()
@@ -96,13 +96,13 @@ It is possible to recursivley match on values. For example if the entity being m
 com.aol.cyclops.matcher.Predicates.with  - facilitates recursive matching
 
 e.g.
-
+```java
     new MyCase(1,new MyEntity(10,11),6)._match(c ->c.isType( (MyCase ce)-> "hello").with(___,with(10,__),6),"goodbye")
-
+```
 or in fully expanded form 
-
+```java
 	new MyCase(1,new MyEntity(10,11),6)._match(c ->c.isType( (MyCase ce)-> "hello").with(Predicates.___,Predicates.with(10,Predicates.__),6),"goodbye")
-
+```
 ### Interfaces that extend Matchable
 
 * ValueObject
@@ -110,17 +110,17 @@ or in fully expanded form
 * CachedValues, PTuple1-8
 
 ## Coercing any Object to a Matchable
-
+```java
     As.asMatchable(myObject).match(this::makeFinancialDecision)
-
+```
 com.aol.cyclops.dynamic.As provides a range of methods to dynamically convert types/
 
 # The Decomposable Interface  / Trait
 
 The Decomposable Interface defines an unapply method that is used to convert the implementing Object into an iterable. This can be used to control how Cyclops performs recursive decomposition.
-
+```java
 	public <I extends Iterable<?>> I unapply();
-	
+```	
 ### Interfaces that extend Decomposable
 
 * ValueObject
@@ -143,7 +143,7 @@ Lombok provides a number of annotations that make creating case classes simpler.
 ## A sealed type hierarchy
 
 An example sealed hierarchy (ValueObject implies both Matchable and Decomposable)
-
+```java
 	@AllArgsConstructor(access=AccessLevel.PRIVATE) 
 	public static class CaseClass implements ValueObject { } 
 	@Value public static class MyCase1 extends CaseClass { int var1; String var2; }
@@ -152,7 +152,7 @@ An example sealed hierarchy (ValueObject implies both Matchable and Decomposable
     CaseClass result;
     return result.match(this::handleBusinessCases);
     
-    
+ ```   
 ## The Matching class
 
 Matching provides a number of builders for performing advanced pattern matching.
@@ -216,18 +216,18 @@ Streams
 Examples : 
 
 ### With Hamcrest
-
+```java
     Matching.when().isMatch(hasItem("hello2")).thenConsume(System.out::println)
 							.match(Arrays.asList("hello","world"))
-	
+```	
 methods xxMatch accept Hamcrest Matchers
 							
 ### Matching multiple
-
+```java
      Stream<Integer> resultStream = Matching.when().isValue(100).thenApply(v-> v+100)
 											.when().isType((Integer i) -> i)
 											.matchMany(100);
-											
+```											
 Use the matchMany method to instruct cylops to return all results that match
 
 ### Inside a Stream
@@ -235,38 +235,39 @@ Use the matchMany method to instruct cylops to return all results that match
 #### flatMap
 
 Use asStreamFunction to Stream multiple results back out of a set of Cases.
-
+```java
      Integer num = Stream.of(1)
 							.flatMap(Matching.when().isValue(1).thenApply(i->i+10).asStreamFunction())
 							.findFirst()
 							.get();							
-
+```
 asStreamFunction converts the MatchingInstance into a function that returns a Stream. Perfect for use within flatMap.
 
 #### map
-	
+```java	
 	Integer num = Stream.of(1)
 							.map(Matching.when().isValue(1).thenApply(i->i+10))
 							.findFirst()
 							.get().get();	
-
+```
 Or drop the second get() (which unwraps from an Optional) with
 
-
+```java
 	Integer num = Stream.of(1)
 							.map(Matching.when().isValue(1).thenApply(i->i+10).asUnwrappedFunction())
 							.findFirst()
 							.get();	
-							
+```							
 							
 ### Async execution	
 
 Use the Async suffix - available on the Cases object, when calling match to run the pattern matching asynchronously, potentially on another thread.
-
+```java
 		CompletableFuture<Integer> result =	Matching.when().isValue(100).thenApply(this::expensiveOperation1)
 													.when().isType((Integer i) -> this.exepensiveOperation2(i))
 													.cases()
 													.matchAsync(100)		
+```
 ## The PatternMatcher class
 
 The PatternMatcher builder is the core builder for Cyclops Cases, that other builder instances leverage to build pattern matching cases. It's API is unsuitable for general use in most applications, but can leveraged to build application specific Matching builders.
@@ -304,17 +305,17 @@ Advanced Scala-like pattern matching for Java 8
 * Three case types (standard, atomised, stream) can be mixed within a single Matching test
 
 ### Matching with hamcrest
-
+```java
        Matching.when().isMatch(hasItem("hello2"))
                          .thenConsume(System.out::println)
 	       .match(Arrays.asList("hello","world"));
 
     //no match
 
-
+```
 
 #### With pre-extraction<
-
+```java
        Matching.when().extract(Person::getAge)
                          .isMatch(greaterThan(21)
                          .thenConsume(System.out::println)
@@ -323,55 +324,56 @@ Advanced Scala-like pattern matching for Java 8
 
     //prints 24 
     //bobs age
-
+```
 
 Note on Extraction 
 
 If Person implements iterable (returning [name,age] - so age is at(1) )
 
 then this code will also work
-
+```java
        Matching.when().extract(Extractors.at(1))
                          .isMatch(greaterThan(21)
                          .thenConsume(System.out::println)
                    .match(new Person("bob",24));
 
-
+```
 
 
 ### With Post Extraction
 
+```java
          Matching.when().isMatch(is(not(empty())))
                                         .thenExtract(get(1)) //get is faster (than at) lookup for indexed lists
 					.thenConsume(System.out::println)
 				.match(Arrays.asList(20303,"20303 is passing",true));
 
     //prints 20303 is passing
-
+```
 
 ### Matching with predicates
 
-
+```java
     Matching.when().isTrue((Integer a)-> a>100)
                       .thenApply(x->x*10)
             .match(101);
 
     //return Optional[1010]
-
+```
 
 
 With PostExtraction 
 
-
+```java
     Matching.when().isTrue((Person person)->person.getAge()>18)
                       .thenExtract(Person::getName)
                       .thenApply(name-> name + " is an adult")
             .match(new Person("rosie",39))
-
+```
 ### Reusable cases
 
 Example 
-
+```java
          Matching.when(c->c.extract(Person::getName)
                                   .isTrue((String name)->name.length()>5)
                                   .thenApply(name->name+" is too long"))
@@ -380,12 +382,12 @@ Example
                                   .thenApply(name->name+" is too short"))				
              .match(new Person("long name",9))
 
-
+```
 
 
 can be refactored to 
 
-
+```java
     Consumer<AggregatedCase> nameTooLong => c->c.extract(Person::getName)
                                             .isTrue((String name)->name.length()>5) 
                                            .thenApply(name->name+" is too long");
@@ -397,13 +399,14 @@ can be refactored to
                 Matching.when(nameTooLong)
                         .when(nameTooShort)
                         .match(new Person("long name",9))
-                        
+
+```                       
 ### Matching against Tuples or Collections
 
 It is possible to match against user data as a collection with each element verified separately
 
 E.g. For the user input [1,"hello",2] each element can be verified and processed independently
-
+```java
         Matching.whenIterable().allValues(10,ANY,2).thenApply(l->"case1")
 
 			.whenIterable().allValues(1,3,8).thenApply(l->"case2")
@@ -413,16 +416,16 @@ E.g. For the user input [1,"hello",2] each element can be verified and processed
 					.thenApply(t->"Integer at pos 0 is " + t.v1+ " + String at pos 1 is " +t.v2)
 
 			.match(1,"hello",2)
-
+```
 ### Strategy pattern within a Stream
 
-
+```java
      Stream.of(1,2,3,4).map(Matching.when().isType((GenericRule rule)> selectRuleBuilder(rule)))
 					    .map(o->o.orElse(defaultRuleBuilder())
                         .map(RuleBuilder::applyRule)
                         .collect(Collectors.toList());
 
-
+```
 ### Chain of responsibility pattern within a Stream
 
 A chain of responsibility can be implemented by creating a Stream of objects that implement ChainOfResponsibility.
@@ -434,7 +437,7 @@ the current value to the apply method on the selected member.
 
 #### Example with default behaviour
 
-
+```java
          return	Seq.seq(urlListMatchRules)
 					.map(Matching.whenFromStream().streamOfResponsibility(domainPathExpresssionBuilders.stream()))
 					.map(o->o.orElse(new Expression()))  //type is Optional<Expression>
@@ -442,21 +445,21 @@ the current value to the apply method on the selected member.
 
     //if there is no match we create a new Expression, otherwise we generate an expression
     // from the first member of the Chain of Responsibility to match
-
+```
 
 #### Example where no match is unnacceptable
 
-
+```java
        return	Seq.seq(urlListMatchRules)
 					.map(Matching.whenFromStream().streamOfResponsibility(domainPathExpresssionBuilders.stream()).asUnwrappedFunction())
 					.toList(); 
 
     //throws NoSuchElementException is no match found
-
+```
 
 #### Example where no match is acceptable
 
-
+```java
 	private final List<ChainOfResponsibility<UrlListMatchRule,Expression>> domainPathExpresssionBuilders;
 	
 	return	Seq.seq(urlListMatchRules)
@@ -464,19 +467,20 @@ the current value to the apply method on the selected member.
 					.toList();
 
     //empty list if no match
-
+```
 
 #### Example where multiple matches are acceptable
 
-
+```java
 	return	Seq.seq(urlListMatchRules)
 					.flatMap(Matching.whenFromStream().selectFromChain(domainPathExpresssionBuilders.stream())::matchMany)
 					.toList();
 
     //in this case each rule can result in multiple Expressions being produced
-
+```
 ### Scala parser example
 
+```java
 parser.eval(expr, 3) == 19
 
 
@@ -531,13 +535,13 @@ parser.eval(expr, 3) == 19
 		
 		
 	}
-
+```
 ### Using the PatternMatcher Builder directly
 
 #### Looser typing
 
 Can match one value
-
+```java
     String result = new PatternMatcher()
 	        		.inCaseOfValue(5,at(0),r-> "found "+r)
 	        		.inCaseOfValue(10,at(0),r-> "found 10")
@@ -547,25 +551,25 @@ Can match one value
 	                .<String>match(ImmutableList.of(10,Optional.empty(),999))
 	                .orElse("ok");
 
-
+```
 or many
 
- 
+```java
     List data = new PatternMatcher().inCaseOfType((String s) -> s.trim())
 				.inCaseOfType((Integer i) -> i+100)
 				.inCaseOfValue(100, i->"jackpot")
 				.matchMany(100)
 				.collect(Collectors.toList());
 
-
+```
 
 Match against many from a Stream
 
-
+```java
     List data = new PatternMatcher().inCaseOfType((String s) -> s.trim())
 				.inCaseOfType((Integer i) -> i+100)
 				.inCaseOfValue(100, i->"jackpot")
 				.matchManyFromStream(Stream.of(100,200,300,100," hello "))
 				.collect(Collectors.toList());
 
-
+```
