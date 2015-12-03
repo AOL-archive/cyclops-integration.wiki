@@ -6,12 +6,12 @@ cyclops-pattern-matching
 
 ## Entry points
 
-* Matchable : provides succinct pattern matching for some of the most common case types.
+* [Matchable](https://github.com/aol/cyclops/wiki/Mixins-:-Matchable) : provides succinct pattern matching for some of the most common case types.
 * Matching : provides a more powerful & flexible interface at the expense of increased verboseness
 * PatternMatcher : provides a more flexible interface at the expense of looser typing
 * Cases / Case : low level functional classes for building pattern matching cases
 
-**Matchable** is an interface that provides 3 match methods for common use cases. Any (well most) Objects can be coerced to Matchable (via As.asMatchable) even if they don't implement it. It is the recommended entry point for most use cases.
+**Matchable** is an interface that provides 3 match methods for common use cases. Any (well most) Objects can be coerced to Matchable (via As.asMatchable) even if they don't implement it. It is the recommended entry point for most use cases. 
 
 **Matching** is a class with a number of static methods, it offers a more powerful set of Matching options - at a cost of greater verbosity / complexity.
 
@@ -40,6 +40,10 @@ Objects that implement Matchable get a number of Pattern Matching helper methods
 * _match : matches by type and value
 * matchType : matches by type only
 
+[Matchable wiki entry](https://github.com/aol/cyclops/wiki/Mixins-:-Matchable)
+[Matchable javadoc](http://www.javadoc.io/doc/com.aol.cyclops/cyclops-pattern-matching-recursive/6.2.0)
+[AsMatchable javadoc](http://www.javadoc.io/doc/com.aol.cyclops/cyclops-pattern-matching-recursive/6.2.0)
+
 ### Clean match statements
 
 The cleanest way to use the Matchable instance is to encapsulate your matching logic inside a method with a name that indicates the intention of the matching. E.g.
@@ -51,6 +55,12 @@ The cleanest way to use the Matchable instance is to encapsulate your matching l
 		        .with(__,__,__).then(e->e.salary());
 	}
 ```	
+Any Object can be coerced to a Matchable (even if they don't implement it directly via AsMatchable - e.g.
+
+```java
+	double benefits = AsMatchable(employee).match(this::calcEmployeeBenefits);
+```
+
 *match* example
 
 ```java
