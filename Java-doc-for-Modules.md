@@ -1,9 +1,19 @@
-* Cyclops Base : http://www.javadoc.io/doc/com.aol.cyclops/cyclops-base/5.0.0
-* Cyclops For Comprehensions : http://www.javadoc.io/doc/com.aol.cyclops/cyclops-for-comprehensions/5.0.0
-* Cyclops Functions : http://www.javadoc.io/doc/com.aol.cyclops/cyclops-functions/5.0.0
-* Cyclops Try : http://www.javadoc.io/doc/com.aol.cyclops/cyclops-try/5.0.0
-* Cyclops Pattern Matching : http://www.javadoc.io/doc/com.aol.cyclops/cyclops-pattern-matching/5.0.0
-* Cyclops Trampoline :http://www.javadoc.io/doc/com.aol.cyclops/cyclops-trampoline/5.0.0
-* Cyclops Switch : http://www.javadoc.io/doc/com.aol.cyclops/cyclops-feature-toggle/5.0.0
-* Cyclops Core : http://www.javadoc.io/doc/com.aol.cyclops/cyclops-core/5.0.0
-* Cyclops Power Tuples : http://www.javadoc.io/doc/com.aol.cyclops/cyclops-power-tuples/5.0.0
+    
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-sequence-api
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-streams
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-monad-api
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-monad-functions/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-mixins/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-invokedynamic/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-for-comprehensions/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-functions/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-try/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/pattern-matching/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-trampoline/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-feature-toggle/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-core/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-power-tuples/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-all/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-javaslang/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-functionaljava/6.2.1
+* http://www.javadoc.io/doc/com.aol.cyclops/cyclops-guava/6.2.1
