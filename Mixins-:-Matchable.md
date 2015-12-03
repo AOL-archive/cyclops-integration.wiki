@@ -18,6 +18,7 @@ Any Object can be coerced to a Matchable via the following methods
 * If the host doesn't implement Decomposable and recursive pattern matching is being used, it will be coerced to Decomposable
 
 ## Example : matchType
+
 ```java     
     Switch apply;
 
@@ -27,6 +28,7 @@ Any Object can be coerced to a Matchable via the following methods
 ## Example Coerce to Matchable
 
 With Lombok @Value
+
 ```java
     As.asMatchable(new MyCase2(1,2,3)).match(this::cases),equalTo("hello")
     @Value static class MyCase { String key; int value;}
