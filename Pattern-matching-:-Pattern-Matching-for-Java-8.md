@@ -4,12 +4,14 @@ cyclops-pattern-matching
 
 # Cyclops pattern matching
 
-## Entry points
+## Entry points (Builder so you can Pattern Match your way)
 
 * [Matchable](https://github.com/aol/cyclops/wiki/Mixins-:-Matchable) : provides succinct pattern matching for some of the most common case types.
-* Matching : provides a more powerful & flexible interface at the expense of increased verboseness
-* PatternMatcher : provides a more flexible interface at the expense of looser typing
-* Cases / Case : low level functional classes for building pattern matching cases
+* [Matching](http://static.javadoc.io/com.aol.cyclops/cyclops-pattern-matching/6.2.0/com/aol/cyclops/matcher/builders/Matching.html) : provides a more powerful & flexible interface at the expense of increased verboseness
+* [Recursive Matcher](http://static.javadoc.io/com.aol.cyclops/cyclops-pattern-matching-recursive/6.2.0/com/aol/cyclops/matcher/recursive/RecursiveMatcher.html) : for more advanced recursive decomposition based matching
+* [CollectionMatcher](http://static.javadoc.io/com.aol.cyclops/cyclops-pattern-matching-collections/6.2.0/com/aol/cyclops/matcher/CollectionMatcher.html) : for matching against collections and Streams.
+* [PatternMatcher](http://static.javadoc.io/com.aol.cyclops/cyclops-pattern-matching/6.2.0/com/aol/cyclops/matcher/builders/PatternMatcher.html) : provides a more flexible interface at the expense of looser typing
+* [Cases](http://static.javadoc.io/com.aol.cyclops/cyclops-pattern-matching/6.2.0/com/aol/cyclops/matcher/Cases.html) / [Case](http://static.javadoc.io/com.aol.cyclops/cyclops-pattern-matching/6.2.0/com/aol/cyclops/matcher/Case.html) : low level functional classes for building pattern matching cases
 
 **Matchable** is an interface that provides 3 match methods for common use cases. Any (well most) Objects can be coerced to Matchable (via As.asMatchable) even if they don't implement it. It is the recommended entry point for most use cases. 
 
@@ -41,8 +43,8 @@ Objects that implement Matchable get a number of Pattern Matching helper methods
 * matchType : matches by type only
 
 [Matchable wiki entry](https://github.com/aol/cyclops/wiki/Mixins-:-Matchable)
-[Matchable javadoc](http://www.javadoc.io/doc/com.aol.cyclops/cyclops-pattern-matching-recursive/6.2.0)
-[AsMatchable javadoc](http://www.javadoc.io/doc/com.aol.cyclops/cyclops-pattern-matching-recursive/6.2.0)
+[Matchable javadoc](http://static.javadoc.io/com.aol.cyclops/cyclops-pattern-matching-recursive/6.2.0/com/aol/cyclops/matcher/recursive/Matchable.html)
+[AsMatchable javadoc](http://static.javadoc.io/com.aol.cyclops/cyclops-pattern-matching-recursive/6.2.0/com/aol/cyclops/matcher/recursive/AsMatchable.html)
 
 ### Clean match statements
 
