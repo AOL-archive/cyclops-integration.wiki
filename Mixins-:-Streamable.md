@@ -1,6 +1,6 @@
 # Streamable
 
-**com.aol.cyclops.lambda.api.Streamable** represents an Object that can generate a Stream. 
+**com.aol.cyclops.lambda.api.Streamable** represents a datastructure that can generate a Stream. Replayable Streamables can be lazily constructed from traverse-once Java 8 Streams, or Collections and more.
 
 Objects can be *coerced* to Streamable, if they don't implement it already, via
 
@@ -18,6 +18,7 @@ Objects can be *coerced* to Streamable, if they don't implement it already, via
 
 A Stream can be coerced to a Stremable, and stream() invoked multiple times over the same Streamable instance -
 
+```java
        Stream<Integer> stream = Stream.of(1,2,3,4,5);
        Streamable<Integer> streamable = As.<Integer>asStreamable(stream);
        List<Integer> result1 = streamable.stream().map(i->i+2).collect(Collectors.toList());
@@ -27,9 +28,13 @@ A Stream can be coerced to a Stremable, and stream() invoked multiple times over
 	assertThat(result1,equalTo(Arrays.asList(3,4,5,6,7)));
 	assertThat(result1,equalTo(result2));
 	assertThat(result1,equalTo(result3));
+```
 
 ## Example : coercing a List to Streamable
 
+```java
      List<Integer> result = As.<Integer>asStreamable(Arrays.asList(1,2,3)).stream().map(i->i+2).collect(Collectors.toList());
 		
     assertThat(result,equalTo(Arrays.asList(3,4,5)));
+
+```
