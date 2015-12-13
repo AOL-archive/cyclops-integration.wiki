@@ -96,8 +96,10 @@ SequenceM.of(1,2,3,4,5, 6)
 							.windowByTime(10,TimeUnit.MICROSECONDS)
 
 //Streamable[1,2,3,4,5],Streamable[6]
+```
 
 ## Jitter example
+```java
 SequenceM.fromIntStream(IntStream.range(0, 1000))
 				.map(it -> System.currentTimeMillis())
 				.jitter(10_000l)
