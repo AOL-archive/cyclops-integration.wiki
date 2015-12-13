@@ -87,3 +87,21 @@ SequenceM.of(1,2,3,4,5, 6)
 							.toList()
 //[1,2,3,4,5],[6]
 ```
+
+## WindowByTime
+
+```java
+SequenceM.of(1,2,3,4,5, 6)
+							.map(n-> n==6? sleep(1) : n)
+							.windowByTime(10,TimeUnit.MICROSECONDS)
+
+//Streamable[1,2,3,4,5],Streamable[6]
+
+## Jitter example
+SequenceM.fromIntStream(IntStream.range(0, 1000))
+				.map(it -> System.currentTimeMillis())
+				.jitter(10_000l)
+                                .forEach(System.out::println);
+
+//random wait up to 10 seconds between each value being printed
+```
