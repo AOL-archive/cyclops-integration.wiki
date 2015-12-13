@@ -141,3 +141,16 @@ SequenceM.iterate(0, it -> it + 1)
 //one value emitted per second
 ```
 
+# Extraction 
+
+## HeadAndTail extraction
+
+```java
+SequenceM<String> helloWorld = anyM("hello","world","last").toSequence();
+HeadAndTail<String> headAndTail = helloWorld.headAndTail();
+String head = headAndTail.head();
+//hello
+		
+SequenceM<String> tail =  headAndTail.tail();
+//[world,last]
+```
