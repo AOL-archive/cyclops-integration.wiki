@@ -157,6 +157,8 @@ SequenceM<String> tail =  headAndTail.tail();
 
 # Error handling and recovery
 
+## recover
+
 ```java
 SequenceM.of(1,2,3,4)
 					.map(u->{throw new RuntimeException();})
