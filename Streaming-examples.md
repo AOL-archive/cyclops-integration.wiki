@@ -155,6 +155,21 @@ SequenceM<String> tail =  headAndTail.tail();
 //[world,last]
 ```
 
+## Get at index examples
+
+Get at 0
+```java
+SequenceM.of(1,2,3,4).get(0)
+//[1],SequenceM[2,3,4]
+
+```
+Get at 1
+
+```java
+SequenceM.of(1,2,3,4).get(1)
+//[2],SequenceM[1,3,4]
+```
+
 # Error handling and recovery
 
 ## recover
@@ -176,4 +191,15 @@ SequenceM.of(1,2,3,4)
 					.recover(IOException.class,e->"hello")
 					.firstValue()
 //hello
+```
+
+# Time handling
+
+## Timestamp example
+
+```java
+SequenceM.of(1,2,3,4,5)
+							.timestamp()
+
+//[1,timestampInMillis],[2,timestampInMillis],[3,timestampInMillis] etc
 ```
