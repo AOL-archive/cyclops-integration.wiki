@@ -166,3 +166,14 @@ SequenceM.of(1,2,3,4)
 					.firstValue()
 //hello
 ```
+
+# recover with type
+
+```java
+SequenceM.of(1,2,3,4)
+					.map(i->i+2)
+					.map(u->{ExceptionSoftener.throwSoftenedException( new IOException()); return null;})
+					.recover(IOException.class,e->"hello")
+					.firstValue()
+//hello
+```
