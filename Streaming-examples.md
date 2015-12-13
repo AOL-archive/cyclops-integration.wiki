@@ -154,3 +154,13 @@ String head = headAndTail.head();
 SequenceM<String> tail =  headAndTail.tail();
 //[world,last]
 ```
+
+# Error handling and recovery
+
+```java
+SequenceM.of(1,2,3,4)
+					.map(u->{throw new RuntimeException();})
+					.recover(e->"hello")
+					.firstValue()
+//hello
+```
