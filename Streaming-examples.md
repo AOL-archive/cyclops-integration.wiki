@@ -203,3 +203,11 @@ SequenceM.of(1,2,3,4,5)
 
 //[1,timestampInMillis],[2,timestampInMillis],[3,timestampInMillis] etc
 ```
+
+## Elapsed example
+
+(Elasped time between each emission)
+
+```java
+SequenceM.of(1,2,3,4,5).elapsed().noneMatch(t->t.v2<0)
+```
