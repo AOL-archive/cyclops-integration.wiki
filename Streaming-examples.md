@@ -21,5 +21,5 @@ SequenceM.range(0,Integer.MAX_VALUE)
 					.hotStream(exec)
 					.connect()
 					.limit(100)
-                                        .forEach(next->System.out.println("Current thread : " + next);
+					.forEach(next->System.out.println("Current thread : " + next);
  ```
