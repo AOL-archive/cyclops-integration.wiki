@@ -116,3 +116,16 @@ SequenceM.fromIntStream(IntStream.range(0, 1000))
 				
 //wait 1 second between each value being printed
 ```
+
+## OnePer example
+```java
+SequenceM.iterate(0, it -> it + 1)
+				.limit(100)
+				.onePer(1, TimeUnit.MICROSECONDS)
+				.map(seconds -> "hello!")
+				.peek(System.out::println)
+				.toList();
+				
+//one value emitted per second
+```
+
