@@ -1,0 +1,25 @@
+# HotStream examples
+
+## Write to the console
+
+A HotStream starts emitting values imediatately. To write to the console, in a similar manner to forEach, but still be 'connnectable' or non-terminal.
+ ```java
+Executor exec = Executors.newFixedThreadPool(1);
+SequenceM.of(1,2,3)
+	 .peek(v->v+1)
+	 .peek(System.out::println)
+	 .hotStream(exec);
+ ```
+
+## Connect to a HotStream
+
+In the example below 5,000 entries will be written out on the HotStreams executing thread, and 100 of those will also be written out on the current thread.
+ ```java
+SequenceM.range(0,Integer.MAX_VALUE)
+					.limit(5000)
+					.peek(System.out::println)
+					.hotStream(exec)
+					.connect()
+					.limit(100)
+                                        .forEach(next->System.out.println("Current thread : " + next);
+ ```
