@@ -23,3 +23,20 @@ SequenceM.range(0,Integer.MAX_VALUE)
 					.limit(100)
 					.forEach(next->System.out.println("Current thread : " + next);
  ```
+
+# Asyncrhonous execution examples
+
+## Max example
+
+```java
+SequenceM.of(1,2,3,4,5).futureOperations(exec).max((t1,t2) -> t1-t2);
+
+//CompletableFuture[5]
+```
+## Min example
+
+```java
+SequenceM.of(1,2,3,4,5).futureOperations(exec).min((t1,t2) -> t1-t2);
+
+//CompletableFuture[1]
+```
