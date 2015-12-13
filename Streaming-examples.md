@@ -107,3 +107,12 @@ SequenceM.fromIntStream(IntStream.range(0, 1000))
 
 //random wait up to 10 seconds between each value being printed
 ```
+
+## FixedDelay example
+```java
+SequenceM.fromIntStream(IntStream.range(0, 1000))
+				.fixedDelay(1l, TimeUnit.MICROSECONDS)
+                                .forEach(System.out::println)
+				
+//wait 1 second between each value being printed
+```
