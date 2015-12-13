@@ -40,3 +40,21 @@ SequenceM.of(1,2,3,4,5).futureOperations(exec).min((t1,t2) -> t1-t2);
 
 //CompletableFuture[1]
 ```
+
+## Reduce example
+
+```java
+SequenceM.of(1,2,3,4,5).map(it -> it*100).futureOperations(exec)
+					.reduce( (acc,next) -> acc+next);
+
+//CompletableFuture[1500]
+```
+
+## FindFirst Example
+
+```java
+SequenceM.of(1,2,3,4,5).filter(it -> it <3).futureOperations(exec)
+				.findFirst();
+
+//CompletableFuture[1]
+```
