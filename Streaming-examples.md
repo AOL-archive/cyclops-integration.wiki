@@ -58,3 +58,32 @@ SequenceM.of(1,2,3,4,5).filter(it -> it <3).futureOperations(exec)
 
 //CompletableFuture[1]
 ```
+
+# Batching examples
+
+## BatchWhile Example
+
+```java
+SequenceM.of(1,2,3,4,5,6)
+				.batchWhile(i->i%3!=0)
+				.toList()
+
+//[1,2,3],[4,5,6]
+```
+## BatchUntil example
+
+```java
+SequenceM.of(1,2,3,4,5,6)
+				.batchUntil(i->i%3==0,()->new ArrayList<>())
+				.toList().size()
+//[1,2,3],[4,5,6]
+```
+## BatchByTime example
+
+```java
+SequenceM.of(1,2,3,4,5, 6)
+							.map(n-> n==6? sleep(1) : n)
+							.batchByTime(10,TimeUnit.MICROSECONDS)
+							.toList()
+//[1,2,3,4,5],[6]
+```
