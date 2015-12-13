@@ -98,6 +98,8 @@ SequenceM.of(1,2,3,4,5, 6)
 //Streamable[1,2,3,4,5],Streamable[6]
 ```
 
+# Time control examples
+
 ## Jitter example
 ```java
 SequenceM.fromIntStream(IntStream.range(0, 1000))
