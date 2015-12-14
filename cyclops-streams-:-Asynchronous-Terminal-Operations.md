@@ -1,3 +1,5 @@
+These methods are available via SequenceM or to plain JDK 8 Streams via com.aol.cyclops.streams.StreamUtils, for Javaslang Streams use com.aol.cyclops.javaslang.streams.StreamUtils.
+
 # FutureOperations
 
 Terminal operations can now all be called asynchronously e.g.
