@@ -141,6 +141,14 @@ SequenceM.of(1,2,3,4,5,6)
 //streamable[1], streamable[2], streamable[3],streamable[4], streamable[5, 6]
 
 ```
+## Sliding
+
+Create a sliding list over the data in a Stream (unlike window which produces a Streamable, sliding produces a List)
+```java
+SequenceM.of(1, 2, 3, 4, 5, 6).sliding(2).collect(Collectors.toList())
+
+//[1,2],[2,3],[3,4],[4,5],[5,6]
+```
 
 # Time control examples
 
