@@ -4,7 +4,7 @@ These methods are available via SequenceM or to plain JDK 8 Streams via com.aol.
 
 ```java
         CompletableFuture<Integer> size = SequenceM.of(1,2,3,4)
-                                                          .futureOperations()
+                                                          .futureOperations(Executors.newSingleThreadExecutor)   
                                                           .count();
 ```
 Available operations 
@@ -14,9 +14,9 @@ Available operations
 Asynchronously perform a mutable reduction to a JDK List
 
 ```java
- CompletableFuture<List<Data>> myList = EagerFutureStream.of(1,2,3,4)
+ CompletableFuture<List<Data>> myList =SequenceM.of(1,2,3,4)
 	   												.map(this::loadFromDb)
-												       .withTaskExecutor(parallelBuilder().getExecutor())
+												      
 	   												.map(this::processOnDifferentExecutor)
 	   												.toList();
 ```
@@ -28,15 +28,13 @@ Asynchronously perform a mutable reduction to a JDK Set
 ```java
 CompletableFuture<Set<Data>> myList = SequenceM.of(1,2,3,4)
 	   														.map(this::loadFromDb)
-	   														.withTaskExecutor(parallelBuilder().getExecutor())
-	   														.map(this::processOnDifferentExecutor)
-	   														.toSet();
+	   		 .futureOperations(Executors.newSingleThreadExecutor)    				.toSet();
 ```
 * public \<U extends Comparable\<U\>\> CompletableFuture\<Optional\<T\>\> minBy(Function\<T, U\> function)
 Asynchronously capture the minimum value in this stream using the provided function
 ```java
     CompletableFuture<Optional<Integer>> min =  SequenceM.of(1, 2, 3, 4, 5, 6)
-                                                                      .futureOperations()    
+                                                                      .futureOperations(Executors.newSingleThreadExecutor)    
                                                                       .minBy(t -> Math.abs(t - 5));
     //min CompletableFuture[Optional[5]]  //5-5 =0
 ```
@@ -44,7 +42,7 @@ Asynchronously capture the minimum value in this stream using the provided funct
 Asynchronously capture the maximum value in this stream using the provided function
 ```java
 CompletableFuture<Optional<Integer>> max =  SequenceM.of(1, 2, 3, 4, 5, 6)
-                                                                      .futureOperations()            
+                                                                      .futureOperations(Executors.newSingleThreadExecutor)            
                                                                       .maxBy(t -> Math.abs(t - 5));
     //min CompletableFuture[Optional[1]]  //Math.abs(1-5) =4
 ```
@@ -52,7 +50,7 @@ CompletableFuture<Optional<Integer>> max =  SequenceM.of(1, 2, 3, 4, 5, 6)
  Asynchronously perform a Stream collection
 ```java
 CompletableFuture<List<Integer>> list = SequenceM.of(1,2,3,4,5)
-                                      .futureOperations()
+                                      .futureOperations(Executors.newSingleThreadExecutor)    
                                       .collect(Collectors.toList());
 
 //CompletableFuture[1,2,3,4,5] 
@@ -60,39 +58,38 @@ CompletableFuture<List<Integer>> list = SequenceM.of(1,2,3,4,5)
 * public CompletableFuture\<Optional\<T\>\> reduce(BinaryOperator\<T\> accumulator)
 ```java
 CompletableFuture<Optional<Integer>> sum = SequenceM.of(1,2,3,4,5)
-                              .map(it -> it*100).futureOperations()
+                              .map(it -> it*100) .futureOperations(Executors.newSingleThreadExecutor)    
                               .reduce( (acc,next) -> acc+next)
 ```
 * public \<A\> CompletableFuture\<A[]\> toArray(IntFunction\<A[]\> generator)
 ```java
-CompletableFuture<Integer[]> array = SequenceM.of(1,5,3,4,2).futureOperations()
+CompletableFuture<Integer[]> array = SequenceM.of(1,5,3,4,2).futureOperations(Executors.newSingleThreadExecutor)
 				.toArray(it->new Integer[it]);
 ```
 * public CompletableFuture\<Object[]\> toArray()
 ```java
-CompletableFuture<Integer[]> array = SequenceM.of(1,5,3,4,2).futureOperations()
+CompletableFuture<Integer[]> array = SequenceM.of(1,5,3,4,2) .futureOperations(Executors.newSingleThreadExecutor)    
 							.toArray()
 
 ```
 * public \<K\> CompletableFuture\<Map\<K, List\<T\>\>\> groupBy(Function\<? super T, ? extends K\> classifier)
 ```java
 Map<Integer, List<Integer>> map1 = SequenceM.of(1, 2, 3, 4)
-	        										.futureOperations()
-	        										.groupBy(i -> i % 2)
+	        										 .futureOperations(Executors.newSingleThreadExecutor)    	        										.groupBy(i -> i % 2)
 	        										.join()
 ```
 * public \<K, A, D\> CompletableFuture\<Map\<K, D\>\> groupBy(Function\<? super T, ? extends K\> classifier, Collector\<? super T, A, D\> downstream)
 ```java
 Map<Integer, Long> map3 =
 				       SequenceM.of(tuple(1, 1), tuple(1, 2), tuple(1, 3), tuple(2, 1), tuple(2, 2))
-				           .futureOperations()
+				           .futureOperations(Executors.newSingleThreadExecutor)    
 				       	   .groupBy(t -> t.v1, counting()).join();
 ```
 * public  \<K, D, A, M extends Map\<K, D\>\> CompletableFuture\<M\> groupBy(Function\<? super T, ? extends K\> classifier, Supplier\<M\> mapFactory, Collector\<? super T, A, D\> downstream)
 ```java
 Map<Integer, Tuple2<Long, String>> map4 =
 			        of(tuple(1, 1), tuple(1, 2), tuple(1, 3), tuple(2, 4), tuple(2, 5))
-			          .futureOperations()
+			          .futureOperations(Executors.newSingleThreadExecutor)    
 			           .groupBy(t -> t.v1, collectors(counting(), 
 			        		   mapping(t -> ((Tuple2<Integer,Integer>)t).map2(Object::toString).v2,
 			        				   joining(", ")))).join();
@@ -100,13 +97,13 @@ Map<Integer, Tuple2<Long, String>> map4 =
 * public  \<U\> CompletableFuture\<U\> foldLeft(U seed, BiFunction\<U, ? super T, U\> function)
 ```java
 CompletableFuture<String> concat = SequenceM.of("a", "b", "c")
-                                                         .futureOperations()
+                                                         .futureOperations(Executors.newSingleThreadExecutor)
                                                          .foldLeft("", String::concat).join()
 ```
 * public  \<U\> CompletableFuture\<U\> foldRight(U seed, BiFunction\<? super T, U, U\> function)
 ```java
 CompletableFuture<String> reveresed = SequenceM.of("a", "b", "c")
-                             .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)    
                              .foldRight("", String::concat);
 
 //cba
@@ -115,7 +112,7 @@ CompletableFuture<String> reveresed = SequenceM.of("a", "b", "c")
 * public CompletableFuture\<Optional\<T\>\> min(Comparator\<? super T\> comparator)
 ```java
 CompletableFuture<Optional<Integer>> min = SequenceM.of(1,2,3,4,5)
-                             .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)    
                              .min((t1,t2) -> t1-t2);
 
 //1
@@ -124,14 +121,14 @@ CompletableFuture<Optional<Integer>> min = SequenceM.of(1,2,3,4,5)
 * public CompletableFuture\<Optional\<T\>\> max(Comparator\<? super T\> comparator)
 ```java
 CompletableFuture<Optional<Integer>> min = SequenceM.of(1,2,3,4,5)
-                             .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)    
                              .max((t1,t2) -> t1-t2);
 
 //5
 ```
 public \<C extends Collection\<T\>\> CompletableFuture\<C\> toCollection(Supplier\<C\> collectionFactory)
 ```java
-CompletableFuture<Collection<Integer>> col =  SequenceM.of(1,5,3,4,2).futureOperations()
+CompletableFuture<Collection<Integer>> col =  SequenceM.of(1,5,3,4,2) .futureOperations(Executors.newSingleThreadExecutor)    
 				.toCollection(()->new ArrayList())
 ```
 * public  \<R\> CompletableFuture\<R\> collect(Supplier\<R\> supplier,
@@ -143,7 +140,7 @@ CompletableFuture<Collection<Integer>> col =  SequenceM.of(1,5,3,4,2).futureOper
              BinaryOperator\<U\> combiner)
 ```java
 CompletableFuture<Integer> sum = SequenceM.of(1,2,3,4,5).map(it -> it*100)
-				.futureOperations().reduce( 0,
+				 .futureOperations(Executors.newSingleThreadExecutor).reduce( 0,
                 (acc, next) -> acc+next,
                 Integer::sum);
 
@@ -152,29 +149,28 @@ CompletableFuture<Integer> sum = SequenceM.of(1,2,3,4,5).map(it -> it*100)
 * public   CompletableFuture\<T\> reduce(T identity, BinaryOperator\<T\> accumulator)
 ```java
 CompletableFuture<Integer> sum = SequenceM.of(1,2,3,4,5).map(it -> it*100)
-				.futureOperations()
-				.reduce( 50,(acc,next) -> acc+next);
+				 .futureOperations(Executors.newSingleThreadExecutor)    				.reduce( 50,(acc,next) -> acc+next);
 
 //1550
 ```
 * public CompletableFuture\<Long\> count()
 ```java
 CompletableFuture<Integer> sum = SequenceM.of(1,2,3,4,5).map(it -> it*100)
-				.futureOperations()
+				 .futureOperations(Executors.newSingleThreadExecutor)    
 				.count();
 //5
 ```
 * public  CompletableFuture\<String\> join(CharSequence sep)
 ```java
 CompletableFuture<String> concat = SequenceM.of(1, 2, 3)
-                              .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)    
                               .join(", ");
 //"1,2,3"
 ```
 * public  CompletableFuture\<String\> join()
 ```java
 CompletableFuture<String> concat = SequenceM.of(1, 2, 3)
-                              .futureOperations()
+                               .futureOperations(Executors.newSingleThreadExecutor)    
                               .join();
 //"123"
 ```
@@ -182,7 +178,7 @@ CompletableFuture<String> concat = SequenceM.of(1, 2, 3)
 												CharSequence suffix)
 ```java
 CompletableFuture<String> concat = SequenceM.of(1, 2, 3)
-                              .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)
                               .join(", ","!","?");
 //"!1,2,3?"
 ```
@@ -190,7 +186,7 @@ CompletableFuture<String> concat = SequenceM.of(1, 2, 3)
 ```java
 CompletableFuture<Optional<Integer>> any = SequenceM.of(1,2,3,4,5)
                               .filter(it -> it <3)
-                              .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)
                               .findAny()
 //Optional[1]
 ```
@@ -198,7 +194,7 @@ CompletableFuture<Optional<Integer>> any = SequenceM.of(1,2,3,4,5)
 ```java
 CompletableFuture<Optional<Integer>> first = SequenceM.of(1,2,3,4,5)
                               .filter(it -> it <3)
-                              .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)
                               .findFirst()
 //Optional[1]
 ```
@@ -206,28 +202,28 @@ CompletableFuture<Optional<Integer>> first = SequenceM.of(1,2,3,4,5)
 ```java
 CompletableFuture<Integer> first = SequenceM.of(1,2,3,4,5)
                               .filter(it -> it <3)
-                              .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)
                               .firstValue()
 //1
 ```
 * public CompletableFuture\<Boolean\> allMatch(Predicate\<? super T\> predicate)
 ```java
 CompletableFuture<Boolean> match = SequenceM.of(1,2,3,4,5)
-                              .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)
                               .allMatch(it-> it>0 && it <6);
 //true
 ```
 * public CompletableFuture\<Boolean\>   anyMatch(Predicate\<? super T\> predicate)
 ```java
 CompletableFuture<Boolean> match = SequenceM.of(1,2,3,4,5)
-                              .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)
                               .anyMatch(it-> it.equals(3));
 //true
 ```
 * public CompletableFuture\<Boolean\>   noneMatch(Predicate\<? super T\> predicate)
 ```java
 CompletableFuture<Boolean> match = SequenceM.of(1,2,3,4,5)
-                              .futureOperations()
+                              .futureOperations(Executors.newSingleThreadExecutor)
                               .noneMatch(it-> it==5000);
 //true
 ```
