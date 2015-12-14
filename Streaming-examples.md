@@ -1,3 +1,7 @@
+# Stream Examples overview
+
+This is a list of some example Stream operations available in Cyclops. SequenceM provides an interface over an augmented java.util.stream.Stream with a host of additional operators (it also implements org.jooq.lambda.Seq). Most of the same operations are available on standard JDK 8 Streams via the static utility methods in StreamUtils. There is also an equivalent StreamUtils class that can augment Javaslang Streams. Used in conjunction with [Lombok ExtensionMethods](https://projectlombok.org/features/experimental/ExtensionMethod.html) this can even add methods directly to the Javaslang or JDK Stream interface.
+
 # HotStream examples
 
 ## Write to the console
@@ -174,12 +178,17 @@ SequenceM.of(1,2,3,4).get(1)
 //[2],SequenceM[1,3,4]
 ```
 
-## ElementAt example
+## ElementAt examples
 
 Returns an optional containing the element at index (if exists) otherwise optional empty
 ```java
 SequenceM.of(1).elementAt(0)
 //Optional[1]
+```
+
+```java
+SequenceM.of().elementAt(0).isPresent()
+//false
 ```
 
 # Error handling and recovery
@@ -204,7 +213,42 @@ SequenceM.of(1,2,3,4)
 					.firstValue()
 //hello
 ```
+# skipping / limiting
 
+## LimitTime example
+```java
+SequenceM.range(1,1_000_000)
+										.peek(i->sleep(i*100))
+										.limit(1000,TimeUnit.MILLISECONDS)
+										.toList()
+//takes from the range for 1,000ms (1 sec)
+```
+## SkipTime example
+```java
+SequenceM.range(1,Integer.MAX_VALUE)
+										.peek(i->sleep(i*100))
+										.skip(1000,TimeUnit.MILLISECONDS)
+										.toList()
+//skips values from the range until 1 second has elapsed, then accept values
+```
+
+## SkipLast
+
+Skip the specified number of entries from the end of the stream
+```java
+SequenceM.of(1,2,3,4,5)
+							.skipLast(2)
+							.collect(Collectors.toList());
+//List[1,2,3]
+```
+
+## LimitLast
+
+```java
+SequenceM.of(1,2,3,4,5)
+							.limitLast(2)
+							.collect(Collectors.toList())
+```
 # Time handling
 
 ## Timestamp example
