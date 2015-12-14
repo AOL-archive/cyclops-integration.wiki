@@ -290,6 +290,32 @@ Streamable<Integer> repeat = SequenceM.of(1,2,3,4,5,6)
 Thread1 : repeat.sequenceM().toList() //List[2,4,6,8,10,12]
 Thread2 : repeat.sequenceM().toList() //List[2,4,6,8,10,12]
 ```
+
+# Lazy Collection
+
+Lazy collection only materializes the Stream when the returned collection is *accessed*. If it is never accessed, the Stream is never executed, if it is only partially accessed - the Stream is only partially processed.
+
+## Lazy Collection example
+
+```java
+Collection<Integer> col = SequenceM.of(1,2,3,4,5)
+											.peek(System.out::println)
+											.toLazyCollection();
+
+for(Integer next : col){
+    System.out.println(next); //stream is executed here.
+}
+```
+
+## Thread safe Lazy Collection example
+
+Involves a synchronization overhead, but the Lazy Collection can be shared across threads.
+```java
+Collection<Integer> col = SequenceM.of(1,2,3,4,5)
+											.peek(System.out::println)
+											.toConcurrentLazyCollection();
+```
+
 # Time handling
 
 ## Timestamp example
