@@ -150,6 +150,58 @@ SequenceM.of(1, 2, 3, 4, 5, 6).sliding(2).collect(Collectors.toList())
 //[1,2],[2,3],[3,4],[4,5],[5,6]
 ```
 
+## Sliding with increment
+```java
+		List<List<Integer>> list = SequenceM.of(1, 2, 3, 4, 5, 6).sliding(3, 2).collect(Collectors.toList());
+
+//[[1, 2, 3], [3, 4, 5], [5, 6]]
+```
+
+## Grouped
+
+```java
+SequenceM.of(1, 2, 3, 4, 5, 6).grouped(3).collect(Collectors.toList());
+//[[1, 2, 3], [4, 5, 6]]
+```
+
+# Zipping
+
+## Zip two Streams
+
+```java
+SequenceM.of(1,2,3,4,5,6).zip(SequenceMof(100,200,300,400))
+		        .collect(Collectors.toList());
+
+//[(1, 100), (2, 200), (3, 300), (4, 400)]
+```
+
+## Zip three streams
+```java
+SequenceM.of(1,2,3,4,5,6).zip3(SequenceM.of(100,200,300,400),SequenceM.of('a','b','c'))
+			.collect(Collectors.toList());
+//[(1, 100, a), (2, 200, b), (3, 300, c)]
+```
+## Zip four streams
+```java
+SequenceM.of(1,2,3,4,5,6).zip4(SequenceM.of(100,200,300,400),SequenceM.of('a','b','c'),SequenceM.of("hello","world"))
+					.collect(Collectors.toList());
+//[(1, 100, a, hello), (2, 200, b, world)]
+```
+
+## Unzip
+
+```java
+SequenceM.of(new Tuple2(1, "a"), new Tuple2(2, "b"), new Tuple2(3, "c"));
+
+//Tuple2[SequenceM[1,2,3],SequenceM[a,b,c]]
+```
+
+## ZipWithIndex
+
+SequenceM.of('a','b','c').zipWithIndex()
+
+//SequenceM[Tuple['a',0],Tuple['b',1],Tuple['c',2]]
+
 # Time control examples
 
 ## Jitter example
