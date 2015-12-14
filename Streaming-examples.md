@@ -479,3 +479,48 @@ SequenceM.of(1,2,3,4,5).elapsed().noneMatch(t->t.v2<0)
 ```java
  Tuple4<SequenceM<Integer>, SequenceM<Integer>, SequenceM<Integer>,SequenceM<Integer>> copies =SequenceM.of(1,2,3,4,5,6).quadruplicate();
 ```
+
+# Manipulating a Stream
+
+## Prepending
+
+ ```java
+List<String> result = 	SequenceM.of(1,2,3).prepend(100,200,300)
+				.map(it ->it+"!!").collect(Collectors.toList());
+
+List<String> result = 	SequenceM.of(1,2,3).prependStream(SequenceM.of(100,200,300))
+				.map(it ->it+"!!").collect(Collectors.toList());
+
+//["100!!","200!!","300!!","1!!","2!!","3!!"] 
+```
+## Appending
+
+```java
+List<String> result = 	SequenceM.of(1,2,3).append(100,200,300)
+				.map(it ->it+"!!").collect(Collectors.toList());
+
+List<String> result = 	SequenceM.of(1,2,3).appendStream(SequenceM.of(100,200,300))
+				.map(it ->it+"!!").collect(Collectors.toList());
+
+//["1!!","2!!","3!!","100!!","200!!","300!!"] 
+```
+
+## InsertAt
+
+```java
+List<String> result = 	SequenceM.of(1,2,3).insertAt(1,100,200,300)
+				.map(it ->it+"!!").collect(Collectors.toList());
+
+List<String> result = 	SequenceM.of(1,2,3).insertStreamAt(1,SequenceM.of(100,200,300))
+				.map(it ->it+"!!").collect(Collectors.toList());
+//["1!!","100!!","200!!","300!!","2!!","3!!"]
+ ```
+## DeleteBetween
+
+```java
+List<String> result = 	SequenceM.of(1,2,3,4,5,6).deleteBetween(2,4)
+				.map(it ->it+"!!").collect(Collectors.toList());
+
+//["1!!","2!!","5!!","6!!"]
+```
+
