@@ -248,6 +248,47 @@ SequenceM.of(1,2,3,4,5)
 SequenceM.of(1,2,3,4,5)
 							.limitLast(2)
 							.collect(Collectors.toList())
+//List[4,5]
+```
+
+# Assertions
+
+## EndsWith example
+
+```java
+SequenceM.of(1,2,3,4,5,6)
+				.endsWith(Arrays.asList(5,6))
+//true
+```
+
+```java
+SequenceM.of(1,2,3,4,5,6)
+				.endsWith(Stream.of(5,6))
+
+//true
+```
+
+# Streamable examples
+
+## Repeating
+```java
+Streamable<Integer> repeat = SequenceM.of(1,2,3,4,5,6)
+												.map(i->i*2)
+												.toStreamable();
+		
+repeat.sequenceM().toList(); //List[2,4,6,8,10,12]
+repeat.sequenceM().toList()//List[2,4,6,8,10,12]
+```
+
+## Lazy & Thread safe
+
+```java
+Streamable<Integer> repeat = SequenceM.of(1,2,3,4,5,6)
+												.map(i->i*2)
+												.toConcurrentLazyStreamable();
+		
+Thread1 : repeat.sequenceM().toList() //List[2,4,6,8,10,12]
+Thread2 : repeat.sequenceM().toList() //List[2,4,6,8,10,12]
 ```
 # Time handling
 
