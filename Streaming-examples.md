@@ -347,6 +347,36 @@ SequenceM.of(1,2,3,4,5)
 //List[4,5]
 ```
 
+## SkipWhile 
+
+```java
+SequenceM.of(1, 2, 3, 4, 5).skipWhile(i->i<5);
+
+//SequenceM[5]
+```
+
+## LimitWhile 
+
+```java
+SequenceM.of(1, 2, 3, 4, 5).limitWhile(i->i<5);
+
+//SequenceM[1,2,3,4]
+```
+## SkipUntil
+
+```java
+SequenceM.of(1, 2, 3, 4, 5).skipUntil(i->i==4);
+
+//SequenceM[4,5]
+```
+
+## LimitUntil
+
+```java
+SequenceM.of(1, 2, 3, 4, 5).limitWhile(i->i==4);
+
+//SequenceM[1,2,3]
+```
 # Assertions
 
 ## EndsWith example
@@ -429,4 +459,23 @@ SequenceM.of(1,2,3,4,5)
 
 ```java
 SequenceM.of(1,2,3,4,5).elapsed().noneMatch(t->t.v2<0)
+```
+
+# Replication examples
+
+## Duplicate a Stream
+
+```java
+ Tuple2<SequenceM<Integer>, SequenceM<Integer>> copies =SequenceM.of(1,2,3,4,5,6).duplicateSequence();
+```
+
+## Triplicate a Stream
+
+```java
+ Tuple3<SequenceM<Integer>, SequenceM<Integer>, SequenceM<Integer>> copies =SequenceM.of(1,2,3,4,5,6).triplicate();
+```
+
+## Quadruplicate a Stream 
+```java
+ Tuple4<SequenceM<Integer>, SequenceM<Integer>, SequenceM<Integer>,SequenceM<Integer>> copies =SequenceM.of(1,2,3,4,5,6).quadruplicate();
 ```
