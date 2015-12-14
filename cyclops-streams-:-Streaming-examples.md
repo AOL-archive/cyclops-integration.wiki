@@ -563,15 +563,11 @@ SequenceM.of(1, 2, 3, 4, 5, 6).splitAt(2)
 SequenceM.of("a", "b", "c").scanLeft("", String::concat).toList()
 //List("", "a", "ab", "abc")
 
-
-
 SequenceM.of("a", "ab", "abc").map(str -> str.length()).scanLeft(0, (u, t) -> u + t).toList(), 
 //List(0, 1, 3, 6)))
 
-
 SequenceM.of("a", "b", "c").scanLeft(Reducers.toString("")).toList()
 //List("", "a", "ab", "abc")
-
 
 SequenceM.of("a", "ab", "abc").map(str -> str.length()).scanLeft(Reducers.toTotalInt()).toList()
 //List(0, 1, 3, 6)));
@@ -588,5 +584,54 @@ SequenceM.of("a", "b", "c").scanRight(Reducers.toString("")).toList()
 	
 SequenceM.of("a", "ab", "abc").map(str -> str.length()).scanRight(Reducers.toTotalInt()).toList()
 //List(0, 3, 5, 6)
+
+```
+
+# Reduce examples
+
+```java
+SequenceM.of("hello","2","world","4").mapReduce(Reducers.toCountInt())
+//4
+
+SequenceM.of("one","two","three","four").mapReduce(this::toInt,Reducers.toTotalInt())
+//10
+
+SequenceM.of("hello","2","world","4").join(",");
+SequenceM.of("hello","2","world","4").reduce(Reducers.toString(",");
+//",hello,2,world,4"
+
+
+List result = SequenceM.of(1,2,3)
+	.collectStream(Stream.of(Collectors.toList(),Collectors.summingInt(Integer::intValue),Collectors.averagingInt(Integer::intValue)));
+		
+//List[List(1,2,3),6.2.0]
+
+SequenceM.of(1, 2, 3).join()
+//"123"
+SequenceM.of(1, 2, 3).join(", ")
+//"1, 2, 3"
+SequenceM.of(1, 2, 3).join("|", "^", "$")
+"^1|2|3$"
+
+Monoid<Integer> sum = Monoid.of(0,(a,b)->a+b);
+Monoid<Integer> mult = Monoid.of(1,(a,b)->a*b);
+List<Integer> result = SequenceM.of(1,2,3,4)).reduce(Arrays.asList(sum,mult) );
+//List[10,24]
+
+SequenceM.of(1,2,3).toList()
+//List[1,2,3]
+
+SequenceM.of(1,2,3,1,2,3).toSet()
+//Set[1,2,3]
+
+SequenceM.of(1,2,3).toMap(v->"key:"+v,v->v)
+//Map["key:1":1,"key:2":2,"key:3":3]
+
+SequenceM.of("a","b","c").foldRight(Reducers.toString(""))
+//"cba"
+
+SequenceM.of("a","b","c").foldLeft(Reducers.toString(""))
+//"abc"
+
 
 ```
