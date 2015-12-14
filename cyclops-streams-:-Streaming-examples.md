@@ -540,3 +540,20 @@ List<String> result = 	SequenceM.of(1,2,3,4,5,6).deleteBetween(2,4)
 
 //["1!!","2!!","5!!","6!!"]
 ```
+
+# Partitioning
+
+## SplitBy
+
+```java
+SequenceM.of(1, 2, 3, 4, 5, 6).splitBy(i -> i % 2 != 0)
+//tuple[SequenceM[1,3,5],SequenceM[2,4,6]]
+```
+
+## SplitAt
+
+```java
+SequenceM.of(1, 2, 3, 4, 5, 6).splitAt(2)
+//tuple[SequenceM[1,2,3],SequenceM[4,5,6]]
+```
+
