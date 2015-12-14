@@ -557,3 +557,36 @@ SequenceM.of(1, 2, 3, 4, 5, 6).splitAt(2)
 //tuple[SequenceM[1,2,3],SequenceM[4,5,6]]
 ```
 
+# Scan examples
+
+```java
+SequenceM.of("a", "b", "c").scanLeft("", String::concat).toList()
+//List("", "a", "ab", "abc")
+
+
+
+SequenceM.of("a", "ab", "abc").map(str -> str.length()).scanLeft(0, (u, t) -> u + t).toList(), 
+//List(0, 1, 3, 6)))
+
+
+SequenceM.of("a", "b", "c").scanLeft(Reducers.toString("")).toList()
+//List("", "a", "ab", "abc")
+
+
+SequenceM.of("a", "ab", "abc").map(str -> str.length()).scanLeft(Reducers.toTotalInt()).toList()
+//List(0, 1, 3, 6)));
+
+SequenceM.of("a", "b", "c").scanRight("", String::concat).toList()
+//List("", "c", "bc", "abc")
+	
+SequenceM.of("a", "ab", "abc").map(str -> str.length()).scanRight(0, (t, u) -> u + t).toList()
+//List(0, 3, 5, 6)
+
+	
+SequenceM.of("a", "b", "c").scanRight(Reducers.toString("")).toList()
+//List("", "c", "bc", "abc")
+	
+SequenceM.of("a", "ab", "abc").map(str -> str.length()).scanRight(Reducers.toTotalInt()).toList()
+//List(0, 3, 5, 6)
+
+```
