@@ -3,6 +3,7 @@
 ## Write to the console
 
 A HotStream starts emitting values imediatately. To write to the console, in a similar manner to forEach, but still be 'connnectable' or non-terminal.
+
  ```java
 Executor exec = Executors.newFixedThreadPool(1);
 SequenceM.of(1,2,3)
@@ -24,7 +25,9 @@ SequenceM.range(0,Integer.MAX_VALUE)
 					.forEach(next->System.out.println("Current thread : " + next);
  ```
 
-# Asyncrhonous execution examples
+# Asynchronous execution examples
+
+The futureOperations operator moves Stream execution to another thread. 
 
 ## Max example
 
@@ -157,7 +160,8 @@ SequenceM<String> tail =  headAndTail.tail();
 
 ## Get at index examples
 
-Get at 0
+Get at 0, this extracts the first value and returns a Stream of the remaining values (as a Tuple2)
+
 ```java
 SequenceM.of(1,2,3,4).get(0)
 //[1],SequenceM[2,3,4]
@@ -168,6 +172,14 @@ Get at 1
 ```java
 SequenceM.of(1,2,3,4).get(1)
 //[2],SequenceM[1,3,4]
+```
+
+## ElementAt example
+
+Returns an optional containing the element at index (if exists) otherwise optional empty
+```java
+SequenceM.of(1).elementAt(0)
+//Optional[1]
 ```
 
 # Error handling and recovery
