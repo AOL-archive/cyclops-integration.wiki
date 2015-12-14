@@ -396,6 +396,21 @@ SequenceM.of(1,2,3,4,5,6)
 //true
 ```
 
+## StartsWith example
+
+```java
+SequenceM.of(1,2,3,4,5,6)
+				.startsWith(Arrays.asList(5,6))
+//false
+```
+
+```java
+SequenceM.of(1,2,3,4,5,6)
+				.startsWith(Stream.of(1,2))
+
+//true
+```
+
 # Streamable examples
 
 ## Repeating
@@ -525,4 +540,3 @@ List<String> result = 	SequenceM.of(1,2,3,4,5,6).deleteBetween(2,4)
 
 //["1!!","2!!","5!!","6!!"]
 ```
-
