@@ -1,4 +1,4 @@
-These methods are available via SequenceM or to plain JDK 8 Streams via com.aol.cyclops.streams.StreamUtils, for Javaslang Streams use com.aol.cyclops.javaslang.streams.StreamUtils.
+These methods are available via [SequenceM](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/6.2.2/com/aol/cyclops/sequence/SequenceM.html) or to plain JDK 8 Streams via [com.aol.cyclops.streams.StreamUtils](http://static.javadoc.io/com.aol.cyclops/cyclops-streams/6.2.2/com/aol/cyclops/streams/StreamUtils.html), for Javaslang Streams use [com.aol.cyclops.javaslang.streams.StreamUtils](http://static.javadoc.io/com.aol.cyclops/cyclops-javaslang/6.2.2/com/aol/cyclops/javaslang/streams/StreamUtils.html).
 
 # FutureOperations
 
