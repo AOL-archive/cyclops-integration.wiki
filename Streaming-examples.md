@@ -66,6 +66,13 @@ SequenceM.of(1,2,3,4,5).filter(it -> it <3).futureOperations(exec)
 //CompletableFuture[1]
 ```
 
+## xMatch
+```java
+SequenceM.of(1,2,3,5,6,7).futureOperations(exec).xMatch(3, i-> i>4 );
+
+//true
+```
+
 # Batching examples
 
 ## BatchWhile Example
@@ -113,6 +120,26 @@ SequenceM.of(1,2,3,4,5, 6)
 							.windowByTime(10,TimeUnit.MICROSECONDS)
 
 //Streamable[1,2,3,4,5],Streamable[6]
+```
+
+## WindowWhile
+```java
+SequenceM.of(1,2,3,4,5,6)
+				.windowWhile(i->i%3!=0)
+				.toList()
+//Streamable[1,2,3],Streamable[4,5,6]
+```
+
+## WindowStatefullyWhile
+
+WindowStatefullyWhile recieves the window being generated as a Streamable and also the current value, and can choose to include the current value in the window or start a new window.
+
+```java
+SequenceM.of(1,2,3,4,5,6)
+				.windowStatefullyWhile((s,i)->s.sequenceM().toList().contains(4) ? true : false)
+				.toList()
+//streamable[1], streamable[2], streamable[3],streamable[4], streamable[5, 6]
+
 ```
 
 # Time control examples
