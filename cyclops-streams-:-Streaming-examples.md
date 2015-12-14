@@ -2,6 +2,8 @@
 
 This is a list of some example Stream operations available in Cyclops. SequenceM provides an interface over an augmented java.util.stream.Stream with a host of additional operators (it also implements org.jooq.lambda.Seq). Most of the same operations are available on standard JDK 8 Streams via the static utility methods in StreamUtils. There is also an equivalent StreamUtils class that can augment Javaslang Streams. Used in conjunction with [Lombok ExtensionMethods](https://projectlombok.org/features/experimental/ExtensionMethod.html) this can even add methods directly to the Javaslang or JDK Stream interface.
 
+These methods are available via [SequenceM](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/6.2.2/com/aol/cyclops/sequence/SequenceM.html) or to plain JDK 8 Streams via [com.aol.cyclops.streams.StreamUtils](http://static.javadoc.io/com.aol.cyclops/cyclops-streams/6.2.2/com/aol/cyclops/streams/StreamUtils.html), for Javaslang Streams use [com.aol.cyclops.javaslang.streams.StreamUtils](http://static.javadoc.io/com.aol.cyclops/cyclops-javaslang/6.2.2/com/aol/cyclops/javaslang/streams/StreamUtils.html).
+
 # HotStream examples
 
 ## Write to the console
