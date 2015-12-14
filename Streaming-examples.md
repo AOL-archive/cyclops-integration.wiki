@@ -300,6 +300,15 @@ SequenceM.of(1,2,3,4)
 					.firstValue()
 //hello
 ```
+# Retry
+
+```java
+SequenceM.of( 1,  2, 3)
+				.retry(this::remoteCall)
+          .map(this::continueProcessing)
+
+//if remote call fails, it will be retried with a backoff
+```
 # skipping / limiting
 
 ## LimitTime example
