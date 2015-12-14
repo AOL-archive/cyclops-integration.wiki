@@ -633,5 +633,70 @@ SequenceM.of("a","b","c").foldRight(Reducers.toString(""))
 SequenceM.of("a","b","c").foldLeft(Reducers.toString(""))
 //"abc"
 
+```
 
+# Reversing examples
+
+```java
+SequenceM.range(0,10).skip(8).reverse()
+//SequenceM[10,9]
+
+SequenceM.reversedOf(1,2)
+							.toList()
+//List[2,1]
+
+List<Integer> list= Arrays.asList(1,2);
+SequenceM.reversedListOf(list)
+	.toList()
+
+//List[2,1]
+```
+
+# flatMap examples
+
+```java
+
+file://input.file ={
+hello
+world
+}
+SequenceM.of("input.file")
+	 .map(getClass().getClassLoader()::getResource)
+	 .peek(System.out::println)
+	 .map(URL::getFile)
+	 .flatMapFile(File::new)
+	 .toList();
+//List["hello","world"]
+
+SequenceM.of("input.file")
+	 .flatMapURL(getClass().getClassLoader()::getResource)
+	 .toList();
+//List["hello","world"]
+
+SequenceM.of("input.file")
+	 .flatMapCharSequence(i->"hello world")
+	 .toList()
+//List['h','e','l','l','o',' ','w','o','r','l','d']
+
+SequenceM.of("input.file")
+	 .map(getClass().getClassLoader()::getResourceAsStream)
+	 .map(InputStreamReader::new)
+	 .flatMapBufferedReader(BufferedReader::new)
+	 .toList()
+//List["hello","world"]
+
+SequenceM.of(1,2,3,null)
+	 .flatMapOptional(Optional::ofNullable)
+	 .collect(Collectors.toList())
+//List[1,2,3]
+
+SequenceM.of(1,2,3)
+	 .flatMapCompletableFuture(i->CompletableFuture.completedFuture(i+2))
+	.collect(Collectors.toList())
+//List[1,2,3]
+
+SequenceM.of(1,2,3,null)
+	 .flatMapCollection(i->Arrays.asList(1,2,i))
+	 .collect(Collectors.toList())
+//List[1,2,1,1,2,2,1,2,3]
 ```
