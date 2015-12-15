@@ -47,3 +47,40 @@ private void exceptional() throws IOException{
 	}
 ```
 
+# Try.catchExceptions / Try with Resources
+
+```java
+Try.catchExceptions(FileNotFoundException.class,IOException.class)
+				   .init(()->new BufferedReader(new FileReader("file.txt")))
+				   .tryWithResources(this::read);
+```
+
+# Try with multiple resources
+
+```java
+Try.catchExceptions(FileNotFoundException.class,IOException.class)
+				   .init(()->Arrays.asList(new BufferedReader(new FileReader("file.txt")),new FileReader("hello")))
+				   .tryWithResources(this::read2);
+```
+
+# Handling exceptions inside a Stream with AnyM
+
+```java
+List<Integer> list = AnyM.fromStream(Stream.of(1,2,3))
+									.<Integer>bind(i -> Try.withCatch( ()-> { if(i==1) { throw new RuntimeException();} else{ return i+2; } }) )
+									.asSequence()
+									.toList();
+		
+		
+//List[4,5]
+```
+
+# Reading a file
+
+```java
+Try.catchExceptions(NullPointerException.class,IOException.class)
+				.init(() -> new BufferedReader(new FileReader("file.txt")))
+				.tryWithResources(this::read)
+				.onFail(NullPointerException.class, System.err::println)
+				.onFail(System.err::println);
+```
