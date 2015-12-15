@@ -33,3 +33,17 @@ default<K,V> Try<Boolean,MissingPipeException> enqueue(K key,V value){
 		
 	}
 ```
+
+# Try.runWithCatch 
+
+Execute a code block with no success value (Try<Void,Exception).
+```java
+Try.runWithCatch(this::exceptional,IOException.class)
+					.onFail(System.out::println);
+
+//Try[IOEXception]
+private void exceptional() throws IOException{
+		throw new IOException();
+	}
+```
+
