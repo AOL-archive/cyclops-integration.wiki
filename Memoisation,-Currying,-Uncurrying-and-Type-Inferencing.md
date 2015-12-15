@@ -10,6 +10,8 @@ com.aol.cyclops.functions.Memoise contains a number of methods for memoising JDK
 		assertThat(s.get(),equalTo(1));
 		assertThat(s.get(),equalTo(1));
 ```
+
+Example use in action - [automatic Memoization / caching in simple-react](https://github.com/aol/simple-react/wiki/autoMemoize-(automatic-caching))
 ## Currying
 
 com.aol.cyclops.functions.Curry provides methods to curry Functions of up to 8 parameters. The package com.aol.cyclops.functions also defines functions of between 3 and 8 parameters to support this.
