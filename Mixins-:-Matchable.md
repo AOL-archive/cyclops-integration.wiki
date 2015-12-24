@@ -27,6 +27,17 @@ Any Object can be coerced to a Matchable via the following methods
 		   c ->	c.isType( (Disabled<Data> d) -> Data.empty()
                            ));
 ```
+
+## Example : matchListOfValues
+```java  
+Matchable.listOfValues(1,2)
+         .matches(
+                   c->c.hasValues(1,3).then(i->2),
+                   c->c.hasValues(1,2).then(i->3)
+                  );
+
+//returns 3
+```
 ## Example Coerce to Matchable
 
 With Lombok @Value
