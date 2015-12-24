@@ -42,10 +42,10 @@ Matchable.listOfValues(1,2)
 
 ```java 
 String result = Matchable.listOfValues(1,new MyCase(4,5,6))
-                         .matches(
-                                  c->c.hasValues(Predicates.__,Predicates.hasValues(4,5,6)).then(i->"rec1"),
-                                  c->c.hasValues(2,Predicates.hasValues(1,2,3)).then(i->"rec2")
-                                  );
+         .matches(
+                   c->c.hasValues(Predicates.__,Predicates.hasValues(4,5,6)).then(i->"rec1"),
+                   c->c.hasValues(2,Predicates.hasValues(1,2,3)).then(i->"rec2")
+                  );
 
 //"rec1"
 		
