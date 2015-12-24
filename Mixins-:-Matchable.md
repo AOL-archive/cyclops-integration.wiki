@@ -20,10 +20,10 @@ Any Object can be coerced to a Matchable via the following methods
 ## Example : matchType
 
 ```java     
-    Switch apply;
+    FeatureToggle<Data> apply;
 
-    apply.matchType( c -> c.isType((Enabled e)-> comp.of(e.get()))
-			               .isType( (Disabled d) -> comp.empty()));
+    Data d = apply.matches( c -> c.isType((Enabled<Data> e)-> e.get()),
+		   c ->	c.isType( (Disabled<Data> d) -> Data.empty()));
 ```
 ## Example Coerce to Matchable
 
