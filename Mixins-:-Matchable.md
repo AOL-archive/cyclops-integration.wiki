@@ -8,8 +8,8 @@ Implementing **com.aol.cyclops.matcher.Matchable** adds a Pattern Matching suppo
 
 Any Object can be coerced to a Matchable via the following methods
 
-* AsMatchable.asMatchable
-* As.asMatchable
+* Matchable.of
+* Matchable.listOfValues
 
 # When a match is called on coerced Matchable
 
