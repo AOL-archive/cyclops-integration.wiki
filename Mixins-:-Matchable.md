@@ -50,6 +50,14 @@ String result = Matchable.listOfValues(1,new MyCase(4,5,6))
 //"rec1"
 		
 ```
+## Example mayMatch
+```java 
+Matchable.of(Optional.empty())
+				            .mayMatch(
+				            			o-> o.isEmpty().then(i->"hello"),
+				            			o-> o.hasValues(1).then(i->""+2)
+				            		)
+```
 ## Example Coerce to Matchable
 
 With Lombok @Value
