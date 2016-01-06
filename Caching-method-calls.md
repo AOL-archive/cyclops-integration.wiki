@@ -1,12 +1,14 @@
-# Memoising method calls
+# Memoizing method calls
 
-Cyclops Memoise class makes it simple to cache the result of method calls.
+Cyclops Memoize class makes it simple to cache the result of method calls.
 
-## Example memoise a method reference
+See also [Memoisation,-Currying,-Uncurrying-and-Type-Inferencing](https://github.com/aol/cyclops/wiki/Memoisation,-Currying,-Uncurrying-and-Type-Inferencing)
 
+## Example memozse a method reference
+```java
         int called = 0; // instance variable
 	
-	QuadFunction<Integer,Integer,Integer,Integer> cached = Memoise.memoiseQuadFunction(this::addAll);
+	QuadFunction<Integer,Integer,Integer,Integer> cached = Memoize.memoiseQuadFunction(this::addAll);
 		
 	assertThat(cached.apply(1,2,3,4),equalTo(10));
 	assertThat(cached.apply(1,2,3,4),equalTo(10));
@@ -18,10 +20,11 @@ Cyclops Memoise class makes it simple to cache the result of method calls.
 		called++;
 		return a+b+c+d;
 	}
+```
+## Cleaner type inference with [Lombok val](https://projectlombok.org/features/val.html) (entirely optional)
 
-## Cleaner type inference with Lombok (entirely optional)
-
-      int called = 0; // instance variable
+```java
+        int called = 0; // instance variable
 	
 	val cached = memoiseQuadFunction(this::addAll);
 		
@@ -35,3 +38,4 @@ Cyclops Memoise class makes it simple to cache the result of method calls.
 		called++;
 		return a+b+c+d;
 	}
+```
