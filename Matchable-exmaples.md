@@ -74,3 +74,36 @@ static class Parent{
 	int val;
 }
 ```
+
+# Examples from simple-react
+
+## Convert integer to either even or odd
+
+```java
+List<String> result = LazyFutureStream.of(1,2,3,4)
+											  .capture(e->e.printStackTrace())
+											  .patternMatch("",
+													  	c->c.hasValuesWhere( (Integer i)->i%2==0 ).then(i->"even"),
+													  	c->c.hasValuesWhere( (Integer i)->i%2!=0).then(i->"odd")
+													  )
+													  .toList();
+		assertThat(result,equalTo(Arrays.asList("odd","even","odd","even")));
+
+```
+
+## Decompose values in a Stream
+
+```java
+List<String> result = LazyFutureStream.of(new MyCase(1,2),new MyCase(3,4))
+											  .capture(e->e.printStackTrace())
+											  .patternMatch("n/a",
+													  c->c.hasValues(1,2).then(i->"one"),
+													  c->c.hasValues(3,4).then(i->"two"),
+													  c->c.hasValues(1,4).then(i->"three"),
+													  c->c.hasValues(2,3).then(i->"four")
+													  
+													  
+													  )
+											  .toList();
+		assertThat(result,equalTo(Arrays.asList("one","two")));
+```
