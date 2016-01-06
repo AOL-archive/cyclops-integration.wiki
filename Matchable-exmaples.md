@@ -23,7 +23,7 @@ Optional<String> result = Matchable.of(Optional.empty()).mayMatch(c->c.isEmpty()
 
 ```java
 Matchable.of(1)
-	 .matches(c->c.isType((Integer it)->"hello").anyValues()
+	 .matches(c->c.isType((Integer it)->"hello").anyValues())
 //hello
 ```
 
