@@ -8,11 +8,12 @@ Streamables can also be constructed lazily from Streams, or even in a similar ma
 Streamable.fromStream(Stream.of(1,2,3));
 Streamable.of(1,2,3);
 Streamable.generate(()->"hello world"));
+SequenceM.of(1,2,3).toStreamable();
 ```
 
 ## Streamable operators
 
-Streamable has a large number of operators listed below. Streamable works by lazily constructing an intermediate collection that captures the values that pass through each phase of the Stream, and as such is not suitable for infinite or very large Streams. A Streamable can be converted to a standard non-caching Stream at any stage, however, and that should be the approach for any stages where you do not wish to cache the data traveleling through.
+Streamable has a large number of operators listed below. Streamable works by lazily constructing an intermediate collection that captures the values that pass through each phase of the Stream, and as such is not suitable for infinite or very large Streams. A Streamable can be converted to a standard non-caching Stream at any stage, however, and that should be the approach for any stages where you do not wish to cache the data traveleling through. Streamable#toSequenceM() converts to a non-caching Stream that also has a SequenceM#toStreamable() operator, so switching between caching and non-caching contexts is straightforward. 
 
 
 ```java
