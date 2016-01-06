@@ -15,7 +15,9 @@ Matchable.of(Optional.of(3))
 # mayMatch against an Optional
 
 ```java
-Matchable.of(Optional.empty()).mayMatch(c->c.isEmpty().then(i->"hello")).get()
+Optional<String> result = Matchable.of(Optional.empty()).mayMatch(c->c.isEmpty().then(i->"hello"))
+
+//Optional["hello"]
 ```
 # Match by type, any value acceptable
 
