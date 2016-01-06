@@ -10,7 +10,7 @@ Matchable.of(Optional.of(3))
 	          )
 
 //4
-```java
+```
 
 # mayMatch against an Optional
 
