@@ -3,6 +3,17 @@ OptionalT
 
 OptionalT class allow you to manipulate an Optional/s wrapped inside any other monad type (via AnyM).
 
+[OptionalT](http://static.javadoc.io/com.aol.cyclops/cyclops-monad-api/7.1.0/com/aol/cyclops/lambda/monads/transformers/OptionalT.html)
+
+### Other monad transformers in Cyclops
+
+* [StreamT](http://static.javadoc.io/com.aol.cyclops/cyclops-monad-api/7.1.0/com/aol/cyclops/lambda/monads/transformers/StreamT.html)
+* [StreamableT](http://static.javadoc.io/com.aol.cyclops/cyclops-monad-api/7.1.0/com/aol/cyclops/lambda/monads/transformers/StreamableT.html)
+* [CompletableFutureT](http://static.javadoc.io/com.aol.cyclops/cyclops-monad-api/7.1.0/com/aol/cyclops/lambda/monads/transformers/CompletableFutureT.html)
+* [ListT](http://static.javadoc.io/com.aol.cyclops/cyclops-monad-api/7.1.0/com/aol/cyclops/lambda/monads/transformers/ListT.html)
+* [SetT](http://static.javadoc.io/com.aol.cyclops/cyclops-monad-api/7.1.0/com/aol/cyclops/lambda/monads/transformers/SetT.html)
+* [TryT](http://static.javadoc.io/com.aol.cyclops/cyclops-try/7.1.0/com/aol/cyclops/trycatch/TryT.html)
+
 Creating OptionalT
 ------------------
 You can build OptionalT from AnyM using methods `fromAnyM` or `of`.
