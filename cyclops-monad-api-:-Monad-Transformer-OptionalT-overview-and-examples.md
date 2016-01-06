@@ -18,7 +18,7 @@ Creating OptionalT
 ------------------
 You can build OptionalT from AnyM using methods `fromAnyM` or `of`.
 ```java
-OptionalT<Integer> optionalInteger = OptionalT.of(AnyM.<Integer> ofNullable(4).map(Optional::of));
+OptionalT<Integer> optionalInteger = OptionalT.of(AnyM.<Integer> fromArray(4).map(Optional::of));
 OptionalT<Integer> optionalInteger2 = OptionalT.fromAnyM(AnyM.<Integer> ofNullable(4));
 ```
 
