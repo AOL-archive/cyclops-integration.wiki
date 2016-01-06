@@ -699,4 +699,29 @@ SequenceM.of(1,2,3,null)
 	 .flatMapCollection(i->Arrays.asList(1,2,i))
 	 .collect(Collectors.toList())
 //List[1,2,1,1,2,2,1,2,3]
+
+```
+# singleOptional exmaples 
+
+```java
+//Optional[1]
+SequenceM.of(1).singleOptional(); 
+
+//Optional.empty
+SequenceM.of().singleOpional();
+
+//Optional.empty
+SequenceM.of(1,2,3).singleOptional();
+```
+# single exmaples 
+
+```java
+//1
+SequenceM.of(1).single(); 
+
+//NoSuchElementException
+SequenceM.of().single();
+
+//NoSuchElementException
+SequenceM.of(1,2,3).single();
 ```
