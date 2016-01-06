@@ -26,3 +26,10 @@ SequenceM.of(2,3)
 
 //List[109, 110, 111, 112, 113, 110, 111, 112, 113, 114, 111, 112, 113, 114, 115]
 ```
+
+## See also
+
+* [for-comprehensions explained](https://github.com/aol/cyclops/wiki/For-Comprehensions-Explained)
+* [for-comprehensions examples](https://github.com/aol/cyclops/wiki/For-Comprehension-Examples)
+* [Extensible For Comprehensions for Java 8](https://github.com/aol/cyclops/wiki/Extensible-For-Comprehensions-for-Java-8)
+* [cyclops streams SequenceM for comprehension operators (forEach2, forEach3)](https://github.com/aol/cyclops/wiki/cyclops-streams---SequenceM---for-comprehension-operators-(forEach2,-forEach3))
