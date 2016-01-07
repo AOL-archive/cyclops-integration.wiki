@@ -7,7 +7,7 @@ Only the first attempt at setting a value is accepted, subsequent attempts are i
 ## Examples
 
 ```java
-//set once
+//set once - sets a value directly, but only the first time it is called
 //ex.a
 LazyImmutable<Integer> value = new LazyImmutable<>();
 Supplier s= () -> value.setOnce(10).get();
@@ -16,6 +16,7 @@ assertThat(s.get(),is(10));
 assertThat(value.get(),is(10));
 
 //ex.b
+// computeIfAbsent lazily compute a value if the lazyimmutable is unset
 LazyImmutable<Integer> value = new LazyImmutable<>();
 Supplier s= () -> value.computeIfAbsent(()->10);
 assertThat(s.get(),is(10));
