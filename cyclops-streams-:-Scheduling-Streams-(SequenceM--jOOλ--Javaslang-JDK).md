@@ -34,10 +34,12 @@ With a new line per second.
 
 We can connect to the output of this stream
 ```java
-HotStream<Integer> connected = SequenceM.of(1,2,3,4)
+HotStream<Integer> connectable = SequenceM.of(1,2,3,4)
 				.peek(System.out::println)
-				.schedule("* * * * * ?", ex)
-				.connect();
+				.schedule("* * * * * ?", ex);
+
+Stream<Integer> connected = connectable.connect();
+				
 				
 
 ```
