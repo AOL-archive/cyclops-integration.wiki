@@ -6,7 +6,7 @@ com.aol.cyclops.functions.Memoize contains a number of methods for memoising JDK
 
 ### Example memoising a Supplier
 ```java
-		Supplier<Integer> s = memoizeSupplier(()->++called);
+		Supplier<Integer> s = Memoize.memoizeSupplier(()->++called);
 		assertThat(s.get(),equalTo(1));
 		assertThat(s.get(),equalTo(1));
 ```
