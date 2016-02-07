@@ -2,6 +2,8 @@
 
 cyclops-pattern-matching
 
+As of cyclops 7.4.0 Matchable will be the only non-deprecated public interface into Pattern Matching. Matching inside a stream and other types will be available directly on SequenceM, CollectionX & any class that implements Value (Maybe, Xor, Ior, Eval etc).
+
 # Cyclops pattern matching
 
 ## Entry points (Builder so you can Pattern Match your way)
