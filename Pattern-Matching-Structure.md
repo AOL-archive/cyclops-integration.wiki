@@ -1,3 +1,5 @@
+**Cyclops has merged with simple-react**. Please update your bookmarks - https://github.com/aol/cyclops-react 
+
 # Pattern Matching Class Structure
 
 The Matchable interface com.aol.cyclops.matcher.Matchable is the highest level abstraction while Case and Cases are the lowest.
