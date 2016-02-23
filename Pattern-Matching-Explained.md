@@ -1,3 +1,5 @@
+**Cyclops has merged with simple-react**. Please update your bookmarks - https://github.com/aol/cyclops-react 
+
 Pattern Matching is like a Java switch statement on steroids. Cyclops Pattern Matching, at a very low level is built on a simple combination of a Predicate (which determines the match) and Function (which determines the action on match). Cyclops then provides layers of builders on top of this to make complex matching statements succinct and simple.
 
 # Testing a value or type
