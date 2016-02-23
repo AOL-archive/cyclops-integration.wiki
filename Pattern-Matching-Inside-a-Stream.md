@@ -1,3 +1,5 @@
+**Cyclops has merged with simple-react**. Please update your bookmarks - https://github.com/aol/cyclops-react 
+
 # Pattern Matching in Streams, Optional or other Monads
 
 Pattern Matching can be useful for making selections inside Streams (or other classes that allow composition via map & flatMap).
