@@ -1,3 +1,5 @@
+**Cyclops has merged with simple-react**. Please update your bookmarks - https://github.com/aol/cyclops-react 
+
 # Memoizing method calls
 
 Cyclops Memoize class makes it simple to cache the result of method calls.
