@@ -1,3 +1,5 @@
+**Cyclops has merged with simple-react**. Please update your bookmarks - https://github.com/aol/cyclops-react 
+
 # Custom Extensions
 
 Cyclops performs generic Monadic operations by virtue of the following interfaces
