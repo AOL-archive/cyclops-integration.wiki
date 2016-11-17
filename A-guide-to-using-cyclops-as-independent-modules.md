@@ -1,4 +1,4 @@
-If you want to use the older cyclops independent modules here are the latest recommended versions to use 
+If you want to use the older cyclops independent modules here are the latest recommended versions to use are listed below. These are the last independent pre-merge modules.
 
 For streams and the monad api please use the latest cyclops-react.
 
