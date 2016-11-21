@@ -140,40 +140,6 @@ Guards (filter commands) can be placed at any stage of a for comprehension. E.g.
 		double total = s.collect(Collectors.summingDouble(t->t));
 		assertThat(total,equalTo(330.9));
 
-## Convert any Object to a Monad
-
-### Stream conversions
-
-* Collection to Stream
-* Iterable to Stream
-* Iterator to Stream
-* Array to Stream
-* Int to IntStream.range(int)
-* File to Stream
-* URL to Stream
-* BufferedReader to Stream
-* InputStream to Stream
-* ResultSet to Stream
-* Enum to Stream
-* String to Stream
-
-* ObjectToStreamConverter
-
-### Optional conversions
-
-* NullToOptionalConverter
-* Optional<Primitive> to Optional
-
-### CompletableFuture Conversionss
-
-* Callable to CompletableFuture
-* Supplier to CompletableFuture
-
-
-
-### Auto-Seq upscaling
-
-If jool is on the classpath, Streams returned by Cyclops for-comprehensions (and other Monadic operations) are automatically upscaled to jool Seqs.
 
 ### For more info
 
