@@ -1,18 +1,16 @@
 **Cyclops has merged with simple-react**. Please update your bookmarks (stars :) ) to  https://github.com/aol/cyclops-react 
 
-All new develpoment on cyclops occurs in [cyclops-react](https://github.com/aol/cyclops-react). Older modules are still available in maven central. 
-
 <img width="820" alt="screen shot 2016-02-22 at 8 44 42 pm" src="https://cloud.githubusercontent.com/assets/9964792/13232030/306b0d50-d9a5-11e5-9706-d44d7731790d.png"> 
 
 # for-comprehensions within a Stream
 
-[SequenceM](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/7.1.0/com/aol/cyclops/sequence/SequenceM.html) has a number of operators that make it easy to iterate simultanously over multiple Streams generating a new Stream in the process - these are the various overloading versions of forEach2 & forEach3.
+[ReactiveSeq](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/7.1.0/com/aol/cyclops/sequence/ReactiveSeq.html) has a number of operators that make it easy to iterate simultanously over multiple Streams generating a new Stream in the process - these are the various overloading versions of forEach2 & forEach3.
 
 ## Examples 
 
 Loop over two Streams (one containing 3 values another 10 to create a new Stream of 30 values)
 ```java 
-SequenceM.of(1,2,3)
+ReactiveSeq.of(1,2,3)
                  .forEach2(a->IntStream.range(0,10), 
                          a->b-> a+b)
                  .toList()
@@ -24,7 +22,7 @@ SequenceM.of(1,2,3)
 Also With the  ability to filter 
 
 ```java
-SequenceM.of(2,3)
+ReactiveSeq.of(2,3)
 		         .forEach3(a->IntStream.range(6,9),
 		        		   a->b->IntStream.range(100,105),
 		        		   a->b->c -> a==3,
