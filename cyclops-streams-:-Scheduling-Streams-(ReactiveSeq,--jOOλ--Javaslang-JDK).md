@@ -6,22 +6,22 @@ Supported Stream types are
 
 * JDK 8 Stream ([java.util.stream.Stream](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html)) via [StreamUtils](http://static.javadoc.io/com.aol.cyclops/cyclops-streams/7.1.0/com/aol/cyclops/streams/StreamUtils.html)
 * Javaslang Stream (via cyclops-javaslang [StreamUtils](http://static.javadoc.io/com.aol.cyclops/cyclops-javaslang/7.1.0/com/aol/cyclops/javaslang/streams/StreamUtils.html))
-* [SequenceM](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/7.1.0/com/aol/cyclops/sequence/SequenceM.html) (java.util.stream.Stream and [jOOλ](https://github.com/jOOQ/jOOL) [Seq](http://www.jooq.org/products/jOO%CE%BB/javadoc/0.9.7/org/jooq/lambda/Seq.html) extension).
+* [ReactiveSeq](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/7.1.0/com/aol/cyclops/sequence/ReactiveSeq.html) (java.util.stream.Stream and [jOOλ](https://github.com/jOOQ/jOOL) [Seq](http://www.jooq.org/products/jOO%CE%BB/javadoc/0.9.7/org/jooq/lambda/Seq.html) extension).
 
 ## Coming Soon
 
-[SequenceM equivalent for Javaslang Streams](https://github.com/aol/cyclops/issues/95)
+[ReactiveSeq equivalent for Javaslang Streams](https://github.com/aol/cyclops/issues/95)
 
 ## Examples
 
 ### Cron
 
 
-#### SequenceM
+#### ReactiveSeq
 
 Send one element of a Stream through every second.
 ```java
-SequenceM.of(1,2,3,4)
+ReactiveSeq.of(1,2,3,4)
 	 .peek(System.out::println)
 	.schedule("* * * * * ?", ex)
 ```
@@ -34,7 +34,7 @@ With a new line per second.
 
 We can connect to the output of this stream
 ```java
-HotStream<Integer> connectable = SequenceM.of(1,2,3,4)
+HotStream<Integer> connectable = ReactiveSeq.of(1,2,3,4)
 				.peek(System.out::println)
 				.schedule("* * * * * ?", ex);
 
@@ -47,7 +47,7 @@ Stream<Integer> connected = connectable.connect();
 And further process the connected Stream, in this case only processing one element per day via the debounce operator
 
 ```java
-SequenceM.of(1,2,3,4)
+ReactiveSeq.of(1,2,3,4)
 	 .peek(System.out::println)
 	 .schedule("* * * * * ?", ex)
 	 .connect()
@@ -85,11 +85,11 @@ StreamUtils.debounce(StreamUtils.schedule(Stream.ofAll(1,2,3,4)
 
 ### Fixed Rate
 
-#### SequenceM
+#### ReactiveSeq
 
 This time we will execute the Stream every second using a Fixed Rate delimiter
 ```java
-SequenceM.of(1,2,3,4)
+ReactiveSeq.of(1,2,3,4)
 	 .peek(System.out::println)
 	 .scheduleFixedRate(1000, ex)
 	 .connect()
@@ -125,10 +125,10 @@ StreamUtils.debounce(StreamUtils.scheduleFixedRate(Stream.ofAll(1,2,3,4)
 
 And now the same again with a 2 second delay between events
 
-#### SequenceM
+#### ReactiveSeq
 
 ```java
-SequenceM.of(1,2,3,4)
+ReactiveSeq.of(1,2,3,4)
 	 .peek(System.out::println)
 	 .scheduleFixedDelay(2000, ex)
 	 .connect()
