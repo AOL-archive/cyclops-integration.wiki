@@ -1,6 +1,18 @@
 **Cyclops has merged with simple-react**. Please update your bookmarks (stars :) ) to  https://github.com/aol/cyclops-react 
 
+Most recent version of cyclops-tuple is
 
+```groovy
+compile group: 'com.aol.cyclops', name: 'cyclops-tuples', version: '7.2.3'
+```
+
+```xml
+ <dependency>
+           <groupId>com.aol.cyclops</groupId>
+           <artifactId>cyclops-tuples</artifactId>
+           <version>7.2.3</version>
+     </dependency>
+```
 <img width="820" alt="screen shot 2016-02-22 at 8 44 42 pm" src="https://cloud.githubusercontent.com/assets/9964792/13232030/306b0d50-d9a5-11e5-9706-d44d7731790d.png">
 
 ## Power Tuples
