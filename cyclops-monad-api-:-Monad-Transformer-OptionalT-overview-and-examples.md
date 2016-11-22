@@ -6,7 +6,7 @@
 # OptionalT
 
 
-OptionalT class allow you to manipulate an Optional/s wrapped inside any other monad type (via AnyM). Like AnyM, OptionalT has two sub-types OptionalTValue and OptionalTSeq
+OptionalT class allow you to manipulate an Optional/s wrapped inside any other monad type (via [AnyM](https://github.com/aol/cyclops-react/wiki/AnyM)). Like AnyM, OptionalT has two sub-types OptionalTValue and OptionalTSeq
 
 ## OptionalTValue
 
