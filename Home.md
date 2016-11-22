@@ -1,7 +1,6 @@
 This is a mirror of the [cyclops-react wiki user guide](https://github.com/aol/cyclops-react/wiki/Home/) may not always be up-to-date.
 
 - [Getting Started](#gettingStarted)
-- [Getting Started](#gettingStarted)
 - [Some common features](#common)
 - [Collections](#collections)
 - [Functions](#functions)
