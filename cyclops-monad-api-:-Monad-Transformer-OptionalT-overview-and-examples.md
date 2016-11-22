@@ -6,7 +6,15 @@
 # OptionalT
 
 
-OptionalT class allow you to manipulate an Optional/s wrapped inside any other monad type (via AnyM).
+OptionalT class allow you to manipulate an Optional/s wrapped inside any other monad type (via AnyM). Like AnyM, OptionalT has two sub-types OptionalTValue and OptionalTSeq
+
+## OptionalTValue
+
+OptionalTValue represents an Optional that is nested inside another monad that resolves to a single value (e.g. an Optional / Maybe / Either / Try / Future type).
+
+## OptionalTSeq
+
+OptionalTSeq represents an Optional that is nested inside another monad that resolves to a sequence of values (e.g. an Stream or List type).
 
 [OptionalT](http://static.javadoc.io/com.aol.simplereact/cyclops-react/1.0.2/com/aol/cyclops/control/monads/transformers/OptionalT.html)
 
