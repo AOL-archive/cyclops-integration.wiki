@@ -1,10 +1,6 @@
-**Cyclops has merged with simple-react**. Please update your bookmarks (stars :) ) to  https://github.com/aol/cyclops-react 
+[User guide](https://github.com/aol/cyclops-react/wiki)
 
-All new develpoment on cyclops occurs in [cyclops-react](https://github.com/aol/cyclops-react). Older modules are still available in maven central. 
-
-<img width="820" alt="screen shot 2016-02-22 at 8 44 42 pm" src="https://cloud.githubusercontent.com/assets/9964792/13232030/306b0d50-d9a5-11e5-9706-d44d7731790d.png">
-
-# Cyclops enable switch
+# FeatureToggle
 
 An interface for representing a feature that can be enabled (switched on) or disabled.
 
@@ -26,21 +22,21 @@ Concrete type that conveys that a feature may be disabled or may be enabled (swi
 The most basic way to use it is (if you are used to programming imperatively)
 
 
+```java
     if(featureDisabled) 
-          return Switch.disable(data);
+          return FeatureToggle.disable(data);
     else
-        return Switch.enable(data);
-
+        return FeatureToggle.enable(data);
+```
 
 
 Now elsewhere you can check if the switch is enabled or disabled
 
-
-    if(switch.isEnabled()){
+```java
+    if(toggle.isEnabled()){
           loadDataToDb(switch.get());
     }
-
-</pre>
+```
 
 ### More advanced usage
  
@@ -48,34 +44,28 @@ Switch can abstract away entirely the logic for managing whether a feature is en
 
 The statement above can be rewritten as -
 
+```java
+    toggle.map(this::loadDataToTheDb);
+```
 
-    switch.map(data -> loadDataToTheDb(data));
+## Pattern matching
 
-### Example usage
+In cyclops we can use the visit operator to pattern match on the state the Feature Toggle is in.
 
-Creating the Switch 
+```java
+String result = FeatureToggle.enabled(processor)
+                            .visit(enabled->enabled.run(),disabled->"default value"); 
+```
 
+### Applicative Functor
 
-    public synchronized Switch<Supplier<List<DomainExpression>>> readFile() {
-		Supplier<List<DomainExpression>> s = ()->serialisedFileReader.readFileFromDisk(rawDomainRuleFileLocation);
-		if (rawDomainEnabled) {
-			return new Enabled(s);
-		}
-		return new Disabled(s);
+Combine values of any type asynchronously
 
-	}
+```java
 
+FeatureToggle.enabled(5)
+             .combine(Maybe.just(10),(a,b)->a+b);
 
-Using the Switch 
+//FeatureToggle.enabled[15]
 
-
-    Switch<Supplier<List<DomainExpression>>> domainExpressions; //lazy load data from db
-     ...
-
-    domainExpressions.stream().flatMap(s -> s.get().stream()).forEach(domainExpression->{
-		
-				definitions.put(domainExpression.getDerivedAttributeId(), domainExpression.getExpression());
-				timestamps.put(domainExpression.getDerivedAttributeId(), domainExpression.getTimestamp());
-			
-		});
-
+```
