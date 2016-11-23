@@ -1,6 +1,4 @@
-**Cyclops has merged with simple-react**. Please update your bookmarks (stars :) ) to  https://github.com/aol/cyclops-react 
-
-<img width="820" alt="screen shot 2016-02-22 at 8 44 42 pm" src="https://cloud.githubusercontent.com/assets/9964792/13232030/306b0d50-d9a5-11e5-9706-d44d7731790d.png">
+[User guide](https://github.com/aol/cyclops-react/wiki)
 
 # Stream Examples overview
 
@@ -79,74 +77,46 @@ ReactiveSeq.of(1,2,3,5,6,7).futureOperations(exec).xMatch(3, i-> i>4 );
 //true
 ```
 
-# Batching examples
+# grouping examples
 
-## BatchWhile Example
+## groupedWhile Example
 
 ```java
 ReactiveSeq.of(1,2,3,4,5,6)
-				.batchWhile(i->i%3!=0)
+				.groupedWhile(i->i%3!=0)
 				.toList()
 
 //[1,2,3],[4,5,6]
 ```
-## BatchUntil example
+## groupedUntil example
 
 ```java
 ReactiveSeq.of(1,2,3,4,5,6)
-				.batchUntil(i->i%3==0,()->new ArrayList<>())
+				.groupedUntil(i->i%3==0,()->new ArrayList<>())
 				.toList().size()
 //[1,2,3],[4,5,6]
 ```
-## BatchByTime example
+## groupedByTime example
 
 ```java
 ReactiveSeq.of(1,2,3,4,5, 6)
 							.map(n-> n==6? sleep(1) : n)
-							.batchByTime(10,TimeUnit.MICROSECONDS)
+							.groupedByTime(10,TimeUnit.MICROSECONDS)
 							.toList()
 //[1,2,3,4,5],[6]
 ```
-## BatchBySize example
+## groupedBySize example
 
 ```java
 ReactiveSeq.of(1,2,3,4,5, 6)
 							.map(n-> n==6? sleep(1) : n)
-							.batchBySize(4)
+							.groupedBySize(4)
 							.toList()
 //[1,2,3,4],[5,6]
 ```
 
 
-## WindowByTime
 
-```java
-ReactiveSeq.of(1,2,3,4,5, 6)
-							.map(n-> n==6? sleep(1) : n)
-							.windowByTime(10,TimeUnit.MICROSECONDS)
-
-//Streamable[1,2,3,4,5],Streamable[6]
-```
-
-## WindowWhile
-```java
-ReactiveSeq.of(1,2,3,4,5,6)
-				.windowWhile(i->i%3!=0)
-				.toList()
-//Streamable[1,2,3],Streamable[4,5,6]
-```
-
-## WindowStatefullyWhile
-
-WindowStatefullyWhile recieves the window being generated as a Streamable and also the current value, and can choose to include the current value in the window or start a new window.
-
-```java
-ReactiveSeq.of(1,2,3,4,5,6)
-				.windowStatefullyWhile((s,i)->s.ReactiveSeq().toList().contains(4) ? true : false)
-				.toList()
-//streamable[1], streamable[2], streamable[3],streamable[4], streamable[5, 6]
-
-```
 ## Sliding
 
 Create a sliding list over the data in a Stream (unlike window which produces a Streamable, sliding produces a List)
