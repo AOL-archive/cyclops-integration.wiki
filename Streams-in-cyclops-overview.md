@@ -1,17 +1,9 @@
-**Cyclops has merged with simple-react**. Please update your bookmarks (stars :) ) to  https://github.com/aol/cyclops-react 
-
-All new develpoment on cyclops occurs in [cyclops-react](https://github.com/aol/cyclops-react). Older modules are still available in maven central. 
-
-<img width="820" alt="screen shot 2016-02-22 at 8 44 42 pm" src="https://cloud.githubusercontent.com/assets/9964792/13232030/306b0d50-d9a5-11e5-9706-d44d7731790d.png">
-
 # cyclops-streams
 
 [USER GUIDE](http://gist.asciidoctor.org/?github-aol/cyclops//user-guide/streams.adoc)
 
-cyclops-streams provides a sequential reactive-streams implmentation ( [ReactiveSeq](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/6.2.1/com/aol/cyclops/sequence/ReactiveSeq.html)) that forms the basis of the multi-threaded reactive-streams implementations in [simple-react](https://github.com/aol/simple-react), as such it provides all the advanced streaming functionality you would expect for an FRP library - windowing / batching (by size, time, state), failure handing, zipping, stream manipulation (insertAt, deleteBetween), advanced skip and limit operations (time based, conditional), asynchronous streaming operations (Future based operations and hotstreams).
+cyclops-streams provides a sequential reactive-streams implmentation ( [ReactiveSeq](http://static.javadoc.io/com.aol.simplereact/cyclops-react/1.0.2/com/aol/cyclops/control/ReactiveSeq.html)) that forms the basis of the multi-threaded reactive-streams implementations in [simple-react](https://github.com/aol/simple-react), as such it provides all the advanced streaming functionality you would expect for an FRP library - windowing / batching (by size, time, state), failure handing, zipping, stream manipulation (insertAt, deleteBetween), advanced skip and limit operations (time based, conditional), asynchronous streaming operations (Future based operations and hotstreams).
 
-cyclops-streams is java.util.Streams on steriods! An implementation of the cyclops-sequence-api [ReactiveSeq](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/6.0.1/com/aol/cyclops/sequence/ReactiveSeq.html) for more advanced sequential Streams. Extends [java.util.stream.Stream](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html) and [jool.Seq](http://www.jooq.org/products/jOO%CE%BB/javadoc/0.9.7/org/jooq/lambda/Seq.html) to add even more functionality. 
-Easy to use Reactive Streams support available if simple-react (v0.99.3 and above) is added to the classpath.
 
 Features include
 
@@ -32,26 +24,7 @@ Features include
 * [Asynchronous operations](https://github.com/aol/cyclops/wiki/cyclops-streams-:-Asynchronous-Terminal-Operations)
 
 
-## Getting cyclops-streams
 
-* [![Maven Central : cyclops-streams](https://maven-badges.herokuapp.com/maven-central/com.aol.cyclops/cyclops-streams/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.aol.cyclops/cyclops-streams)
-
-
-## Gradle
-
-where x.y.z represents the latest version
-
-compile 'com.aol.cyclops:cyclops-streams:x.y.z'
-
-## Maven
-
-```xml
-<dependency>
-    <groupId>com.aol.cyclops</groupId>
-    <artifactId>cyclops-streams</artifactId>
-    <version>x.y.z</version>
-</dependency>
-```
 # Overview
 
 * Fast sequential Streams that can run asyncrhonously
@@ -69,14 +42,7 @@ compile 'com.aol.cyclops:cyclops-streams:x.y.z'
 
 Large number of Stream operators available on ReactiveSeq or as static methods for java.util.Stream (ReactiveSeq extends java.util.Stream)
 
-Javadoc 
- 
-* [ReactiveSeq](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/7.0.0/com/aol/cyclops/sequence/ReactiveSeq.html)
-* [Streamable](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/7.0.0/com/aol/cyclops/sequence/streamable/Streamable.html)
-* [Async FutureOperations](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/6.0.1/com/aol/cyclops/sequence/future/FutureOperations.html)
-* [Async IntOperators](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/7.0.0/com/aol/cyclops/sequence/future/IntOperators.html)
-* [Async DoubleOperators](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/7.0.0/com/aol/cyclops/sequence/future/DoubleOperators.html)
-* [Async LongOperators](http://static.javadoc.io/com.aol.cyclops/cyclops-sequence-api/7.0.0/com/aol/cyclops/sequence/future/LongOperators.html)
+
 
 # Examples
 
