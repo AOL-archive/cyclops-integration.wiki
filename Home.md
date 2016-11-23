@@ -67,6 +67,7 @@ This is a mirror of the [cyclops-react wiki user guide](https://github.com/aol/c
 		- [Backpressure](#backpressure)
 	- [SQL Window functions (and more) inherited from jooλ](#jooλ) 
 	- [ReactiveSeq (powerful sequential Streaming)](#reactiveSeq)
+	 	- [ReactiveSeq examples](https://github.com/aol/cyclops/wiki/ReactiveSeq-:-Examples)
 	- [FutureStreams](#futureStreams)
 		- [Operators](#fsOperators)
 			- [The tutorial (with videos)](#fsTutorial)
@@ -313,7 +314,7 @@ ReactiveSeq & LazyFutureStream extend jooλ's Seq. Extended Collections implemen
 * [Scheduling Streams example](https://medium.com/@johnmcclean/how-to-schedule-emission-from-a-stream-in-java-aa2dafda7c07#.6se0q2fpw) blog post
 * [Asynchronous execution](https://github.com/aol/cyclops/wiki/cyclops-streams-:-Asynchronous-Terminal-Operations)
 * [For comprehensions](https://github.com/aol/cyclops/wiki/cyclops-streams---ReactiveSeq---for-comprehension-operators-(forEach2,-forEach3))
-* [ReactiveSeq examples](https://github.com/aol/cyclops/wiki/cyclops-streams-%3A-Streaming-examples/_edit)
+* [ReactiveSeq examples](https://github.com/aol/cyclops/wiki/ReactiveSeq-:-Examples)
 
 ## <a name="futureStreams">FutureStreams
 
