@@ -6,7 +6,7 @@
 
 A Trampoline captures the state of a computation - either done / or more to do.
 
-![Trampoline](https://cloud.githubusercontent.com/assets/9964792/20569844/69991dfc-b199-11e6-9e42-337ec91cc497.png)
+![Trampoline](https://cloud.githubusercontent.com/assets/9964792/20580043/010710a8-b1c8-11e6-8bfa-cda931253f76.png)
 
 ## Stackless recursion
 
