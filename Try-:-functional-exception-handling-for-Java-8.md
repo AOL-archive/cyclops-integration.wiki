@@ -116,3 +116,76 @@ E.g.
 This implementation of Try differs from both the Scala and the Javaslang version. Javaslang Try seems to be very similar in it's implementation to the Scala Try and both will capture all Exceptions thrown at any stage during composition. So if calling Try -> map -> flatMap -> map results in an exception during the map or flatMap state Try will revert to a failure state incorporating the thrown Exception.	
 
 By contrast Cyclops Try only captures Exceptions during specific 'withCatch' phases - which correspond to the initialisation and main execution phases. In the Java world this is equivalent to a Try / Catch block. The further safe processing of the result is not automatically encapsulated in a Try (although developers could do so explicitly if they wished).
+
+# Class Hierarchy
+
+![Try](https://cloud.githubusercontent.com/assets/9964792/20567919/6e4244b6-b192-11e6-8703-9cbf929210c1.png)
+
+[Try](http://static.javadoc.io/com.aol.simplereact/cyclops-react/1.0.2/com/aol/cyclops/control/Try.html) is an instance of the following cyclops types (and others) [ApplicativeFunctor](https://github.com/aol/cyclops-react/wiki/Type-Interfaces-:-ApplicativeFunctor), [Filterable](https://github.com/aol/cyclops-react/wiki/Type-Interfaces-:-Filterable), [Foldable](https://github.com/aol/cyclops-react/wiki/Type-Interfaces-:-Foldable), [Functor](https://github.com/aol/cyclops-react/wiki/Type-Interfaces-:-Functor), [MonadicValue1](https://github.com/aol/cyclops-react/wiki/Type-Interfaces-:-MonadicValue1), [To](https://github.com/aol/cyclops-react/wiki/Type-Interfaces-:-To), [Value](https://github.com/aol/cyclops-react/wiki/Type-Interfaces-:-Value),[Visitable](https://github.com/aol/cyclops-react/wiki/Type-Interfaces-:-Visitable) and [Zippable](https://github.com/aol/cyclops-react/wiki/Type-Interfaces-:-Zippable)
+
+## Pattern matching
+
+In cyclops we can use the visit operator to pattern match on the state the Try is in.
+
+```java
+int result = Try.success(10)
+                .visit(success->success+5,fail->-1);  //15
+```
+
+## Recover / orElse /coflatMap
+
+Recover orElse and coflatMap can be used to manage Try's that aren't present and provide a default value.
+```java
+Try.success(10)
+   .recover(-1); //Try.success[10]
+Try.failure(new RuntimeException())
+   .recover(-1); //Try.success[-1]
+ 
+
+int result = Try.failure(new RuntimeException())
+                .orElse(-1); //-1
+
+Try.failure(new RuntimeException())
+   .coflatMap(t->t.visit(v->v,e->-1); //Try.success[-1]
+```
+### Applicative Functor
+
+Combine values of any type asynchronously
+
+```java
+
+Try.success(10)
+   .combine(Maybe.just(10),(a,b)->a+b);
+//Try.success[20]
+
+```
+## Sequence
+
+Sequence takes a List or Stream of Maybe's and converts it to a Maybe with a List or Stream.
+```java
+Maybe<Integer> just = Maybe.just(10);
+Maybe<Integer> none = Maybe.none();
+
+Maybe<ListX<Integer>> maybes = Maybe.sequence(ListX.of(just, none, Maybe.just(1)));
+//Maybe.none();
+
+Maybe<ListX<Integer>> maybes = Maybe.sequenceJust(ListX.of(just, none, Maybe.just(1)));
+//Maybe.just(ListX.of(10, 1));
+```
+
+### Accumulate 
+
+Xor (exclusive Or) can be used to accumulate and sequence Try's
+
+Values can be accumulated via 
+```java
+Xor.accumulatePrimary(ListX.of(Try.failure(error1),
+                               Try.failure(error2),
+                               Try.success("success3"),
+                               Try.success("success4"))
+                            .map(Try::toXor),
+                                 Semigroups.stringConcat)
+ 
+//success3success4
+
+```
