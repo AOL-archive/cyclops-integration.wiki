@@ -8,6 +8,10 @@ A Trampoline captures the state of a computation - either done / or more to do.
 
 ![Trampoline](https://cloud.githubusercontent.com/assets/9964792/20580043/010710a8-b1c8-11e6-8bfa-cda931253f76.png)
 
+## Further reading
+
+* [Trampoling : a practical guide for awesome Java developers](https://medium.com/@johnmcclean/trampolining-a-practical-guide-for-awesome-java-developers-4b657d9c3076#.taw1hbxon)
+
 ## Stackless recursion
 
 Trampolines can be used to turn tail recursive calls into a more iterative form, lessening the likelihood of StackOverflow errors 
