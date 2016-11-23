@@ -10,7 +10,7 @@ Cyclops Memoize class makes it simple to cache the result of method calls.
 
 See also [Memoisation,-Currying,-Uncurrying-and-Type-Inferencing](https://github.com/aol/cyclops/wiki/Memoisation,-Currying,-Uncurrying-and-Type-Inferencing)
 
-## Example memozse a method reference
+## Example memoize a method reference
 ```java
         int called = 0; // instance variable
 	
