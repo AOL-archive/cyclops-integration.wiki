@@ -159,23 +159,10 @@ Try.success(10)
 //Try.success[20]
 
 ```
-## Sequence
-
-Sequence takes a List or Stream of Maybe's and converts it to a Maybe with a List or Stream.
-```java
-Maybe<Integer> just = Maybe.just(10);
-Maybe<Integer> none = Maybe.none();
-
-Maybe<ListX<Integer>> maybes = Maybe.sequence(ListX.of(just, none, Maybe.just(1)));
-//Maybe.none();
-
-Maybe<ListX<Integer>> maybes = Maybe.sequenceJust(ListX.of(just, none, Maybe.just(1)));
-//Maybe.just(ListX.of(10, 1));
-```
 
 ### Accumulate 
 
-Xor (exclusive Or) can be used to accumulate and sequence Try's
+Maybe and Xor (exclusive Or) can be used to accumulate and sequence Try's
 
 Values can be accumulated via 
 ```java
@@ -188,4 +175,18 @@ Xor.accumulatePrimary(ListX.of(Try.failure(error1),
  
 //success3success4
 
+```
+## Sequence
+
+Maybe and Xor can be used to Sequence Try's
+
+```java
+Try<Integer> just = Try.success(10);
+Try<Integer> none = Try.failure(new RuntimeException());
+
+Maybe<ListX<Integer>> maybes = Maybe.sequence(ListX.of(just, none, Try.success(1).map(Try::toMaybe));
+//Maybe.none();
+
+Maybe<ListX<Integer>> maybes = Maybe.sequenceJust(ListX.of(just, none,Try.success(1).map(Try::toMaybe));
+//Maybe.just(ListX.of(10, 1));
 ```
