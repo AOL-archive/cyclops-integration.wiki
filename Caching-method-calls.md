@@ -14,7 +14,7 @@ See also [Memoisation,-Currying,-Uncurrying-and-Type-Inferencing](https://github
 ```java
         int called = 0; // instance variable
 	
-	QuadFunction<Integer,Integer,Integer,Integer> cached = Memoize.memoiseQuadFunction(this::addAll);
+	QuadFunction<Integer,Integer,Integer,Integer> cached = Memoize.memoizeQuadFunction(this::addAll);
 		
 	assertThat(cached.apply(1,2,3,4),equalTo(10));
 	assertThat(cached.apply(1,2,3,4),equalTo(10));
@@ -32,7 +32,7 @@ See also [Memoisation,-Currying,-Uncurrying-and-Type-Inferencing](https://github
 ```java
         int called = 0; // instance variable
 	
-	val cached = memoiseQuadFunction(this::addAll);
+	val cached = memoizeQuadFunction(this::addAll);
 		
 	assertThat(cached.apply(1,2,3,4),equalTo(10));
 	assertThat(cached.apply(1,2,3,4),equalTo(10));
