@@ -4,7 +4,7 @@
 
 Cyclops Try offers an alternative way to manage exception handling.
 
-#Goals
+# Goals
 
 * 	Offer similar functionality as Scala's Try, but with behaviour more in line with current Java development practices
 *	Replace throw / catch / finally exception handling with Try wrapper / Monad
