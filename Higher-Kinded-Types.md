@@ -1,6 +1,6 @@
 # Cyclops Higher Kinded Types
 
-cyclops-higher-kinded-types integrates with [derive4j HKT](https://github.com/derive4j/hkt) to provide, [HighJ](https://github.com/highj/highj) compatible, type safe higher kinded type classes for core JDK types including
+cyclops provides type safe higher kinded type classes for core JDK types including
 
 * Stream
 * Optional
